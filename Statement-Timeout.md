@@ -1,4 +1,3 @@
-
 Statement timeout works by interrupting the execution of statements that take over a specified number of milliseconds to complete. After the specified number of milliseconds has passed, the server attempts to abort the statement without affecting the session (connection) itself. A interrupted statement results in the following error being returned to the client:
 
     ERROR 996 (70100): Query execution was interrupted, max_statement_time exceeded
