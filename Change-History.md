@@ -156,7 +156,7 @@ of the result set metadata. Only the absolutely minimal (or essential) set of na
 
     The `version_comment` field now contains a reference to the last git commit object in the checked out branch that was used to build the source package.
 
-* MYSQL-25: Add new InnoDB status variables Innodb_files_\{open,opened,closed\}
+* MYSQL-25: Add new InnoDB status variables Innodb\_files\_\{open,opened,closed\}
 
     Added status variables `Innodb_files_open`, `Innodb_files_opened`, `Innodb_files_closed`, `Innodb_tablespace_files_open`, `Innodb_tablespace_files_opened`, and `Innodb_tablespace_files_closed`, that show the number of open, opened and closed files within InnoDB and within InnoDB's tablespaces.
 
