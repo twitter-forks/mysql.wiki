@@ -1,0 +1,161 @@
+The Twitter MySQL server maintains system variables that indicate how it is configured. System variables can be set at server startup using options on the command line or in an option file.
+
+<table><tbody>
+<tr>
+<th> Name </th>
+<th> Cmd-Line </th>
+<th> Option file </th>
+<th> System Var </th>
+<th> Var Scope </th>
+<th> Dynamic </th>
+</tr>
+<tr>
+<td> <a href="#maxstatementtime">max_statement_time</a> </td>
+<td> No </td>
+<td> No </td>
+<td> Yes </td>
+<td> Session </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <a href="#protocolmode">protocol_mode</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Both </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <a href="#superonly">super_only</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+</tbody></table>
+
+### <a name="maxstatementtime%3Dvalue"></a><a name="maxstatementtime"></a>max_statement_time=value</h3>
+
+<table><tbody>
+<tr>
+<th> Variable Name </th>
+<td> max_statement_time </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Session </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> 0 .. (2^64)-1 </td>
+</tr>
+</tbody></table>
+
+
+
+### <a name="%5Cprotocolmode%3Dvalue%5C%2Cvalue%5C%2Cvalue...%5C%5C"></a><a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]</h3>
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-protocol-mode=name </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> protocol-mode </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, protocol_mode </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> protocol_mode </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global, Session </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> set </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> "" </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+
+<ul>
+<li><tt>MINIMAL_OBJECT_NAMES_IN_RESULT_SET_METADATA</tt>
+<p>Minimal metadata includes only the column name in the Result Set Metadata.</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
+
+
+### <a name="%5Csuperonly"></a><a name="superonly"></a>&#45;-super-only</h3>
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-super-only </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> super_only </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, super_only </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> super_only </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+<ul>
+	<li><b>0</b> Any user can execute statements.</li>
+	<li><b>1</b> Only superusers can execute statements.</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
