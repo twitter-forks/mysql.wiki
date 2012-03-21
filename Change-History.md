@@ -117,7 +117,7 @@ See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * MYSQL-31: Implement super_only mode to restrict all queries to SUPER-user only
 
-    Introduced a `super_only` variable that restricts all statements (rather than just update statements as was already possible with `read_only`) to users holding the `SUPER` privilege.
+    Introduced a `super_only` variable that restricts all statements, rather than just update statements as was already possible with `read_only`, to users holding the `SUPER` privilege.
 
 * MYSQL-29: Remove stop/start logic from RPM install/upgrade process
 
