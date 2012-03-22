@@ -1,4 +1,4 @@
-Welcome to the Twitter MySQL wiki!
+Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused on making the day-to-day administration of MySQL easier and to improve the predictability of Twitter's services around MySQL. Contact us on GitHub or file any issues if you have questions.
 
 ## Documentation
 
