@@ -3,8 +3,8 @@ Welcome to the Twitter MySQL wiki!
 ## Documentation
 
 1. **Server Administration**
-    - [Status Variables](Status-Variables)
-    - [System Variables](System-Variables)
+    - [Status Variables](wiki/Status-Variables)
+    - [System Variables](wiki/System-Variables)
 2. **Functions**
     - [Engine Control](Engine-Control)
 3. **Data Definition Statements**
