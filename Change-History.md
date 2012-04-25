@@ -21,7 +21,7 @@ See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * [Bug#65061: LRU flush rate calculation is based on invalid values](http://bugs.mysql.com/bug.php?id=65061)
 
-    The internal counter for the number of pages flushed as part of LRU flushing is being incremented twice, once in buf_flush_LRU_list_batch() and again in buf_flush_common(). This could lead to an incorrect calculation of the rate at which LRU flush is happening, which might later affect the statistics associated with adaptive flushing.
+    The internal counter for the number of pages flushed as part of LRU flushing was being incremented twice, once in buf_flush_LRU_list_batch() and again in buf_flush_common(). This could lead to an incorrect calculation of the rate at which LRU flush is happening, which might later affect the statistics associated with adaptive flushing.
 
 * Potential security issue with Oracle MySQL
 
@@ -31,7 +31,7 @@ See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * MYSQL-62: Replication info not available from crash recovery?
 
-    Restore code that stores the master binary log position of a slave in InnoDB's data file. Like in earlier MySQL versions, if a slave crashes, the name and position of the slave in relation to the master binary log file is printed after crash recovery.
+    Restored code that stores the master binary log position of a slave in InnoDB's data file. Like in earlier MySQL versions, if a slave crashes, the name and position of the slave in relation to the master binary log file is printed after crash recovery.
 
 * Backport innodb_flush_neighbors from MySQL 5.6
 
