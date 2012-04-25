@@ -37,6 +37,16 @@ InnoDB-related command options and system variables. System variables that are t
 <td> Global </td>
 <td> Yes </td>
 </tr>
+<tr>
+<td> <a href="#innodb_anticipatory_flushing"> innodb_anticipatory_flushing</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> No </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+</tbody>
 </tbody></table>
 
 ### <a name="innodbbufferpoolpopulate"></a><a name="innodbbufferpoolpopulate"></a>innodb_buffer_pool_populate</h3>
@@ -154,7 +164,7 @@ Minimum age (since the last flush) of pages to be flushed from the buffer pool i
 </tr>
 <tr>
 <th> Type </th>
-<td> Numeric </td>
+<td> Boolean </td>
 </tr>
 <tr>
 <th> Default </th>
@@ -167,3 +177,46 @@ Minimum age (since the last flush) of pages to be flushed from the buffer pool i
 </tbody></table>
 
 Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+
+### <a name="innodb_anticipatory_flushing"></a><a name="innodb_anticipatory_flushing"></a> innodb_anticipatory_flushing </h3>
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-innodb_anticipatory_flushing </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> innodb_anticipatory_flushing </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, innodb_anticipatory_flushing </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> innodb_anticipatory_flushing </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Boolean </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> ON </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> ON, OFF </td>
+</tr>
+</tbody></table>
+
+Specifies whether the master thread will flush dirty pages from the buffer pool if there is I/O bandwidth available for background tasks.
