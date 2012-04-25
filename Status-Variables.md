@@ -7,6 +7,66 @@ Status variables that provide information about the Twitter MySQL server operati
 <th> Variable Scope </th>
 </tr>
 <tr>
+<td> <a href="#Innodb_buffer_pool_LRU_search_scanned">Innodb_buffer_pool_LRU_search_scanned</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_LRU_unzip_search_scanned">Innodb_buffer_pool_LRU_unzip_search_scanned</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_LRU_get_free_search">Innodb_buffer_pool_LRU_get_free_search</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_LRU_batch_scanned">Innodb_buffer_pool_flush_LRU_batch_scanned</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_LRU_page_count">Innodb_buffer_pool_flush_LRU_page_count</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_adaptive_pages">Innodb_buffer_pool_flush_adaptive_pages</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_anticipatory_pages">Innodb_buffer_pool_flush_anticipatory_pages</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_background_pages">Innodb_buffer_pool_flush_background_pages</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_batch_scanned">Innodb_buffer_pool_flush_batch_scanned</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_max_dirty_pages">Innodb_buffer_pool_flush_max_dirty_pages</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_neighbor_pages">Innodb_buffer_pool_flush_neighbor_pages</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_buffer_pool_flush_sync_page">Innodb_buffer_pool_flush_sync_page</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
 <td> <a href="#Innodbfilesopen">Innodb_files_open</a> </td>
 <td> Numeric </td>
 <td> Global </td>
@@ -77,6 +137,54 @@ Status variables that provide information about the Twitter MySQL server operati
 <td> Session </td>
 </tr>
 </tbody></table>
+
+* <a name="Innodb_buffer_pool_LRU_search_scanned"></a> <tt>Innodb_buffer_pool_LRU_search_scanned</tt>
+
+    Number of pages scanned as part of LRU search.
+
+* <a name="Innodb_buffer_pool_LRU_unzip_search_scanned"></a> <tt>Innodb_buffer_pool_LRU_unzip_search_scanned</tt>
+
+    Number of pages scanned as part of LRU unzip search.
+
+* <a name="Innodb_buffer_pool_LRU_get_free_search"></a> <tt>Innodb_buffer_pool_LRU_get_free_search</tt>
+
+    Number of searches performed for a clean page.
+
+* <a name="Innodb_buffer_pool_flush_LRU_batch_scanned"></a> <tt>Innodb_buffer_pool_flush_LRU_batch_scanned</tt>
+
+    Number of pages scanned as part of LRU batches.
+
+* <a name="Innodb_buffer_pool_flush_LRU_page_count"></a> <tt>Innodb_buffer_pool_flush_LRU_page_count</tt>
+
+    Number of pages flushed as part of LRU batches.
+
+* <a name="Innodb_buffer_pool_flush_adaptive_pages"></a> <tt>Innodb_buffer_pool_flush_adaptive_pages</tt>
+
+    Number of pages flushed as part of adaptive batches.
+
+* <a name="Innodb_buffer_pool_flush_anticipatory_pages"></a> <tt>Innodb_buffer_pool_flush_anticipatory_pages</tt>
+
+    Number of pages flushed as part of anticipatory batches.
+
+* <a name="Innodb_buffer_pool_flush_background_pages"></a> <tt>Innodb_buffer_pool_flush_background_pages</tt>
+
+    Number of pages flushed as part of background (async) batches.
+
+* <a name="Innodb_buffer_pool_flush_batch_scanned"></a> <tt>Innodb_buffer_pool_flush_batch_scanned</tt>
+
+    Number of pages scanned as part of a flush batch.
+
+* <a name="Innodb_buffer_pool_flush_max_dirty_pages"></a> <tt>Innodb_buffer_pool_flush_max_dirty_pages</tt>
+
+    Number of pages flushed as part of max_dirty batches.
+
+* <a name="Innodb_buffer_pool_flush_neighbor_pages"></a> <tt>Innodb_buffer_pool_flush_neighbor_pages</tt>
+
+    Number of pages flushed as part of neighbor flush.
+
+* <a name="Innodb_buffer_pool_flush_sync_page"></a> <tt>Innodb_buffer_pool_flush_sync_page</tt>
+
+    Number of pages flushed as part of sync batches.
 
 * <a name="Innodbfilesopen"></a> <tt>Innodb_files_open</tt>
 
