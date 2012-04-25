@@ -1,4 +1,5 @@
-* [Changes in Twitter MySQL 5.5.22.t5 (Not yet released)](#5.5.22.t5)
+* [Changes in Twitter MySQL 5.5.23.t6 (Not yet released)](#5.5.23.t6)
+* [Changes in Twitter MySQL 5.5.22.t5 (24 April 2012)](#5.5.22.t5)
 * [Changes in Twitter MySQL 5.5.21.t4 (06 March 2012)](#5.5.21.t4)
 * [Changes in Twitter MySQL 5.5.20.t3 (06 February 2012)](#5.5.20.t3)
 * [Changes in Twitter MySQL 5.5.19.t2 (06 January 2012)](#5.5.19.t2)
@@ -6,9 +7,43 @@
 * [Changes in Twitter MySQL 5.5.19](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18](#5.5.18)
 
-## <a name="5.5.22.t5"></a>Changes in Twitter MySQL 5.5.22.t5 (Not yet released)
+## <a name="5.5.23.t6"></a>Changes in Twitter MySQL 5.5.23.t6 (Not yet released)
+
+## <a name="5.5.22.t5"></a>Changes in Twitter MySQL 5.5.22.t5 (24 April 2012)
 
 See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-22.html) for changes in the upstream release.
+
+### Bugs Fixed
+
+* [Bug#65030: Innodb_buffer_pool_pages_flushed reports incorrect number of flushed pages](http://bugs.mysql.com/bug.php?id=65030)
+
+    The internal counter for the number of flushed pages (srv_buf_pool_flushed) was being incremented twice, once in buf_flush_batch() and again in buf_flush_common().
+
+* [Bug#65061: LRU flush rate calculation is based on invalid values](http://bugs.mysql.com/bug.php?id=65061)
+
+    The internal counter for the number of pages flushed as part of LRU flushing is being incremented twice, once in buf_flush_LRU_list_batch() and again in buf_flush_common(). This could lead to an incorrect calculation of the rate at which LRU flush is happening, which might later affect the statistics associated with adaptive flushing.
+
+* Potential security issue with Oracle MySQL
+
+    If, for whatever reason, the memcmp() call in check_scramble() returns a value with the 8 rightmost bits set to zero (e.g. 256), an invalid password could be accepted during authentication.
+
+### Functionality Added or Changed
+
+* MYSQL-62: Replication info not available from crash recovery?
+
+    Restore code that stores the master binary log position of a slave in InnoDB's data file. Like in earlier MySQL versions, if a slave crashes, the name and position of the slave in relation to the master binary log file is printed after crash recovery.
+
+* Backport innodb_flush_neighbors from MySQL 5.6
+
+    Backported from MySQL 5.6 the `innodb_flush_neighbors` option that controls whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+
+* Add ability to disable anticipatory flushing
+
+    Introduced the `innodb_anticipatory_flushing` option that controls whether the master thread will flush dirty pages from the buffer pool if there is I/O bandwidth available for background tasks.
+
+* Add InnoDB flush-related status variables
+
+    Introduced status variables that provide counters for the various flushing-related tasks performed by InnoDB. For example, these counters provide information about the number of pages scanned and flushed from the flush and LRU lists. Also, there are counters for the number of pages flushed by the background thread.
 
 ## <a name="5.5.21.t4"></a>Changes in Twitter MySQL 5.5.21.t4 (06 March 2012)
 
