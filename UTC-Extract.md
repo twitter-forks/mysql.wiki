@@ -6,16 +6,17 @@ The supported unit specifiers are `YEAR_MONTH_DAY` and `YEAR_MONTH_DAY_HOUR`, wh
 
 This function is intended to facilitate partitioning by days, specially when applied to `TIMESTAMP` values. It allows partitions to be named in a more human-readable format like `YYYYMMDD`.
 
-    mysql> SELECT UTC_EXTRACT(YEAR_MONTH_DAY FROM '2012-06-08');
-    +-----------------------------------------------+
-    | UTC_EXTRACT(YEAR_MONTH_DAY FROM '2012-06-08') |
-    +-----------------------------------------------+
-    |                                      20120608 |
-    +-----------------------------------------------+
+    mysql> SELECT UTC_EXTRACT(YEAR_MONTH_DAY FROM '2012-06-08') AS `YEAR_MONTH_DAY`;
+    +----------------+
+    | YEAR_MONTH_DAY |
+    +----------------+
+    |       20120608 |
+    +----------------+
+    1 row in set (0.00 sec)
 
-    mysql> SELECT UTC_EXTRACT(YEAR_MONTH_DAY_HOUR FROM '2012-06-08 18:54:02');
-    +-------------------------------------------------------------+
-    | UTC_EXTRACT(YEAR_MONTH_DAY_HOUR FROM '2012-06-08 18:54:02') |
-    +-------------------------------------------------------------+
-    |                                                  2012060818 |
-    +-------------------------------------------------------------+
+    mysql> SELECT UTC_EXTRACT(YEAR_MONTH_DAY_HOUR FROM '2012-06-08 18:54:02') AS `YEAR_MONTH_DAY_HOUR`;
+    +---------------------+
+    | YEAR_MONTH_DAY_HOUR |
+    +---------------------+
+    |          2012060818 |
+    +---------------------+
