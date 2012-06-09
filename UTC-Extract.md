@@ -12,7 +12,6 @@ This function is intended to facilitate partitioning by days, specially when app
     +----------------+
     |       20120608 |
     +----------------+
-    1 row in set (0.00 sec)
 
     mysql> SELECT UTC_EXTRACT(YEAR_MONTH_DAY_HOUR FROM '2012-06-08 18:54:02') AS `YEAR_MONTH_DAY_HOUR`;
     +---------------------+
