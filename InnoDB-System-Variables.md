@@ -1,4 +1,4 @@
-InnoDB-related command options and system variables. System variables that are true or false can be enabled at server startup by naming them, or disabled by using a &#45;-skip&#45; prefix.
+InnoDB-related command options and system variables. Boolean system variables can be enabled at server startup by naming them, or disabled by using a &#45;-skip&#45; prefix.
 
 <table><tbody>
 <tr>
@@ -9,15 +9,6 @@ InnoDB-related command options and system variables. System variables that are t
 <th> Status Var </th>
 <th> Var Scope </th>
 <th> Dynamic </th>
-</tr>
-<tr>
-<td> <a href="#innodbbufferpoolpopulate">innodb_buffer_pool_populate</a> </td>
-<td> Yes </td>
-<td> Yes </td>
-<td> Yes </td>
-<td> No </td>
-<td> Global </td>
-<td> No </td>
 </tr>
 <tr>
 <td> <a href="#innodb_flush_dirty_pages_age">innodb_flush_dirty_pages_age</a> </td>
@@ -48,49 +39,6 @@ InnoDB-related command options and system variables. System variables that are t
 </tr>
 </tbody>
 </tbody></table>
-
-### <a name="innodbbufferpoolpopulate"></a><a name="innodbbufferpoolpopulate"></a>innodb_buffer_pool_populate</h3>
-
-<table><tbody>
-<tr>
-<th> Command-Line Format </th>
-<td> &#45;-innodb_buffer_pool_populate </td>
-</tr>
-<tr>
-<th> Option-File Format </th>
-<td> innodb_buffer_pool_populate </td>
-</tr>
-<tr>
-<th> Option Sets Variable </th>
-<td> Yes, innodb_buffer_pool_populate </td>
-</tr>
-<tr>
-<th> Variable Name </th>
-<td> innodb_buffer_pool_populate </td>
-</tr>
-<tr>
-<th> Variable Scope </th>
-<td> Global </td>
-</tr>
-<tr>
-<th> Dynamic Variable </th>
-<td> No </td>
-</tr>
-<tr>
-<th> Type </th>
-<td> boolean </td>
-</tr>
-<tr>
-<th> Default </th>
-<td> OFF </td>
-</tr>
-<tr>
-<th> Valid Values </th>
-<td> ON </td>
-</tr>
-</tbody></table>
-
-Preallocate (pre-fault) the page frames required for the mapping established by the buffer pool memory region.
 
 ### <a name="innodb_flush_dirty_pages_age"></a><a name="innodb_flush_dirty_pages_age"></a>innodb_flush_dirty_pages_age</h3>
 

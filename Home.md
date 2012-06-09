@@ -10,7 +10,8 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
 3. **Data Definition Statements**
     - [Table Options](wiki/Table-Options)
 4. **InnoDB**
-    - [Startup Options and System Variables](wiki/InnoDB-Startup-Options-and-System-Variables)
+    - [Startup Options](wiki/InnoDB-Startup-Options)
+    - [System Variables](wiki/InnoDB-System-Variables)
     - [Prefetch Pages](wiki/InnoDB-Prefetch-Pages)
 5. **Replication**
     - [Dynamic Replication Filters](wiki/Dynamic-Replication-Filter-Settings)
