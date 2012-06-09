@@ -43,7 +43,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
-### <a name="maxstatementtime%3Dvalue"></a><a name="maxstatementtime"></a>max_statement_time=value</h3>
+### <a name="maxstatementtime"></a>&#45;-max_statement_time=value</h3>
 
 <table><tbody>
 <tr>
@@ -72,7 +72,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
-### <a name="minidump_dir"></a>minidump_dir=value</h3>
+### <a name="minidump_dir"></a>&#45;-minidump_dir=value</h3>
 
 <table><tbody>
 <tr>
@@ -97,7 +97,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
-### <a name="%5Cprotocolmode%3Dvalue%5C%2Cvalue%5C%2Cvalue...%5C%5C"></a><a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]</h3>
+### <a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]</h3>
 
 <table><tbody>
 <tr>
@@ -144,7 +144,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
-### <a name="%5Csuperonly"></a><a name="superonly"></a>&#45;-super-only</h3>
+### </a><a name="superonly"></a>&#45;-super-only</h3>
 
 <table><tbody>
 <tr>
