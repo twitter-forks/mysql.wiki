@@ -12,6 +12,7 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
 4. **InnoDB**
     - [Startup Options](wiki/InnoDB-Startup-Options)
     - [System Variables](wiki/InnoDB-System-Variables)
+    - [Status Variables](wiki/InnoDB-Status-Variables)
     - [Prefetch Pages](wiki/InnoDB-Prefetch-Pages)
 5. **Replication**
     - [Dynamic Replication Filters](wiki/Dynamic-Replication-Filter-Settings)
