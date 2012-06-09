@@ -7,6 +7,7 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
     - [System Variables](wiki/System-Variables)
 2. **Functions**
     - [Engine Control](wiki/Engine-Control)
+    - [UTC_EXTRACT](wiki/UTC-Extract)
 3. **Data Definition Statements**
     - [Table Options](wiki/Table-Options)
 4. **InnoDB**

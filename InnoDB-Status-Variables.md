@@ -67,6 +67,16 @@ Status variables that provide information about the InnoDB storage engine.
 <td> Global </td>
 </tr>
 <tr>
+<td> <a href="#Innodb_corrupted_page_reads">Innodb_corrupted_page_reads</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_corrupted_table_opens">Innodb_corrupted_table_opens</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
 <td> <a href="#Innodbfilesopen">Innodb_files_open</a> </td>
 <td> Numeric </td>
 <td> Global </td>
@@ -103,6 +113,16 @@ Status variables that provide information about the InnoDB storage engine.
 </tr>
 <tr>
 <td> <a href="#Innodblsncheckpoint">Innodb_lsn_checkpoint</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_mysql_master_log_file">Innodb_mysql_master_log_file</a> </td>
+<td> String </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_mysql_master_log_pos">Innodb_mysql_master_log_pos</a> </td>
 <td> Numeric </td>
 <td> Global </td>
 </tr>
@@ -171,6 +191,14 @@ Status variables that provide information about the InnoDB storage engine.
 
     Number of pages flushed as part of sync batches.
 
+* <a name="Innodb_corrupted_page_reads"></a> <tt>Innodb_corrupted_page_reads</tt>
+
+    Number of corrupted pages read.
+
+* <a name="Innodb_corrupted_table_opens"></a> <tt>Innodb_corrupted_table_opens</tt>
+
+    Number of attempts to open a table that is marked as corrupted.
+
 * <a name="Innodbfilesopen"></a> <tt>Innodb_files_open</tt>
 
     Number of currently open files by InnoDB.
@@ -202,6 +230,14 @@ Status variables that provide information about the InnoDB storage engine.
 * <a name="Innodblsncheckpoint"></a><tt>Innodb_lsn_checkpoint</tt>
 
     Position at which InnoDB last took a checkpoint.
+
+* <a name="Innodb_mysql_master_log_file"></a><tt>Innodb_mysql_master_log_file</tt>
+
+    The name of the master binary log file containing the event of the most recent InnoDB transaction executed by the SQL thread. If the system tablespace does not contain the replication information, the value defaults to zero.
+
+* <a name="Innodb_mysql_master_log_pos"></a><tt>Innodb_mysql_master_log_pos</tt>
+
+    The position in the master binary log file to which the SQL thread has read and executed an InnoDB transaction, marking the start of the next transaction or event to be processed. If the system tablespace does not contain the replication information, the value defaults to an empty string.
 
 * <a name="Innodbtablespacefilesopen"></a><tt>Innodb_tablespace_files_open</tt>
 

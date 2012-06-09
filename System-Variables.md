@@ -18,6 +18,14 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Yes </td>
 </tr>
 <tr>
+<td> <a href="#minidump_dir">minidump_dir</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> No </td>
+</tr>
+<tr>
 <td> <a href="#protocolmode">protocol_mode</a> </td>
 <td> Yes </td>
 <td> Yes </td>
@@ -64,7 +72,30 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
+### <a name="minidump_dir"></a>minidump_dir=value</h3>
 
+<table><tbody>
+<tr>
+<th> Variable Name </th>
+<td> minidump_dir </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> No </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> String </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> @@tmpdir </td>
+</tr>
+</tbody></table>
 
 ### <a name="%5Cprotocolmode%3Dvalue%5C%2Cvalue%5C%2Cvalue...%5C%5C"></a><a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]</h3>
 
@@ -112,7 +143,6 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </td>
 </tr>
 </tbody></table>
-
 
 ### <a name="%5Csuperonly"></a><a name="superonly"></a>&#45;-super-only</h3>
 
