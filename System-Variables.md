@@ -72,6 +72,8 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
+The number of milliseconds to wait for a statement to execute, after which it is interrupted. This timeout applies only to top-level statements.
+
 ### <a name="minidump_dir"></a>&#45;-minidump_dir=value</h3>
 
 <table><tbody>
@@ -96,6 +98,8 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> @@tmpdir </td>
 </tr>
 </tbody></table>
+
+The name of the directory where minidumps are created. The default value is initialized `tmpdir`.
 
 ### <a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]</h3>
 
@@ -144,6 +148,8 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
+The current server protocol mode, which can be set dynamically.
+
 ### </a><a name="superonly"></a>&#45;-super-only</h3>
 
 <table><tbody>
@@ -189,3 +195,5 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </td>
 </tr>
 </tbody></table>
+
+Whether the server permits non-superusers to execute statements.
