@@ -9,17 +9,17 @@ Status variables that provide information about the Twitter MySQL server operati
 <tr>
 <td> <a href="#Maxstatementtimeexceeded">Max_statement_time_exceeded</a> </td>
 <td> Numeric </td>
-<td> Session </td>
+<td> Session, Global </td>
 </tr>
 <tr>
 <td> <a href="#Maxstatementtimeset">Max_statement_time_set</a> </td>
 <td> Numeric </td>
-<td> Session </td>
+<td> Session, Global </td>
 </tr>
 <tr>
 <td> <a href="#Maxstatementtimesetfailed">Max_statement_time_set_failed</a> </td>
 <td> Numeric </td>
-<td> Session </td>
+<td> Session, Global </td>
 </tr>
 </tbody></table>
 
