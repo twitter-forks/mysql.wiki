@@ -19,6 +19,9 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
     - [Dynamic Replication Filters](wiki/Dynamic-Replication-Filter-Settings)
 6. **MySQL Programs**
     - [MySQL Server Startup Script](wiki/MySQL-Server-Startup-Script)
-7. [Statement Timeout](wiki/Statement-Timeout)
-8. [INFORMATION_SCHEMA Tables](wiki/INFORMATION_SCHEMA-Tables)
+7. **INFORMATION_SCHEMA Tables**
+    - [The `INNODB_BUFFER_PAGE` Table](http://dev.mysql.com/doc/refman/5.6/en/innodb-buffer-page-table.html)
+    - [The `INNODB_BUFFER_PAGE_LRU` Table](http://dev.mysql.com/doc/refman/5.6/en/innodb-buffer-page-lru-table.html)
+    - [The `INNODB_BUFFER_POOL_STATS` Table](http://dev.mysql.com/doc/refman/5.6/en/innodb-buffer-pool-stats-table.html)
+8. [Statement Timeout](wiki/Statement-Timeout)
 9. [Change History](wiki/Change-History)
