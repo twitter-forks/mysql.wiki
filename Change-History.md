@@ -1,4 +1,5 @@
-* [Changes in Twitter MySQL 5.5.23.t6 (Not yet released)](#5.5.23.t6)
+* [Changes in Twitter MySQL 5.5.25.t7 (Not yet released)](#5.5.25.t7)
+* [Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)](#5.5.23.t6)
 * [Changes in Twitter MySQL 5.5.22.t5 (24 April 2012)](#5.5.22.t5)
 * [Changes in Twitter MySQL 5.5.21.t4 (06 March 2012)](#5.5.21.t4)
 * [Changes in Twitter MySQL 5.5.20.t3 (06 February 2012)](#5.5.20.t3)
@@ -7,7 +8,11 @@
 * [Changes in Twitter MySQL 5.5.19](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18](#5.5.18)
 
-## <a name="5.5.23.t6"></a>Changes in Twitter MySQL 5.5.23.t6 (Not yet released)
+## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.25.t7 (Not yet released)
+
+See also [Changes in MySQL 5.5.25](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-25.html) for changes in the upstream release.
+
+## <a name="5.5.23.t6"></a>Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)
 
 See also [Changes in MySQL 5.5.23](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-23.html) for changes in the upstream release.
 
