@@ -1,4 +1,5 @@
 * [Changes in Twitter MySQL 5.5.25.t7 (Not yet released)](#5.5.25.t7)
+* [Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)](#5.5.23.t6.1)
 * [Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)](#5.5.23.t6)
 * [Changes in Twitter MySQL 5.5.22.t5 (24 April 2012)](#5.5.22.t5)
 * [Changes in Twitter MySQL 5.5.21.t4 (06 March 2012)](#5.5.21.t4)
@@ -11,6 +12,14 @@
 ## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.25.t7 (Not yet released)
 
 See also [Changes in MySQL 5.5.25](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-25.html) for changes in the upstream release.
+
+## <a name="5.5.23.t6.1"></a>Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)
+
+### Bugs Fixed
+
+* [Bug#65692: Deadlock between START SLAVE and setting a system variable](http://bugs.mysql.com/bug.php?id=65692)
+
+    Starting the SQL thread might deadlock with setting or reading the values of the replication (filtering) options.
 
 ## <a name="5.5.23.t6"></a>Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)
 
