@@ -6,8 +6,8 @@
 * [Changes in Twitter MySQL 5.5.20.t3 (06 February 2012)](#5.5.20.t3)
 * [Changes in Twitter MySQL 5.5.19.t2 (06 January 2012)](#5.5.19.t2)
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
-* [Changes in Twitter MySQL 5.5.19](#5.5.19)
-* [Changes in Twitter MySQL 5.5.18](#5.5.18)
+* [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
+* [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
 
 ## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.25.t7 (Not yet released)
 
@@ -255,7 +255,7 @@ of the result set metadata. Only the absolutely minimal (or essential) set of na
 
 * Removed extraneous space in InnoDB log message "Waiting for the background threads to start".
 
-## <a name="5.5.19"></a>Changes in Twitter MySQL 5.5.19
+## <a name="5.5.19"></a>Changes in Twitter MySQL 5.5.19 (16 November 2011)
 
 See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-19.html) for changes in the upstream release.
 
@@ -283,7 +283,7 @@ See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
     Now there is a build configuration specific for Twitter MySQL builds.
 
-## <a name="5.5.18"></a>Changes in Twitter MySQL 5.5.18
+## <a name="5.5.18"></a>Changes in Twitter MySQL 5.5.18 (24 October 2011)
 
 See also [Changes in MySQL 5.5.18](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-18.html) for changes in the upstream release.
 
