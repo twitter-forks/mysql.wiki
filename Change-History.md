@@ -1,4 +1,4 @@
-* [Changes in Twitter MySQL 5.5.25.t7 (Not yet released)](#5.5.25.t7)
+* [Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)](#5.5.24.t7)
 * [Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)](#5.5.23.t6.1)
 * [Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)](#5.5.23.t6)
 * [Changes in Twitter MySQL 5.5.22.t5 (24 April 2012)](#5.5.22.t5)
@@ -9,9 +9,60 @@
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
 
-## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.25.t7 (Not yet released)
+## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.24.t7 (Not yet released)
 
-See also [Changes in MySQL 5.5.25](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-25.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-24.html) for changes in the upstream release.
+
+### Bugs Fixed
+
+* [Bug#65715: Wrong connection ID (thread ID) in the general and slow query logs](http://bugs.mysql.com/bug.php?id=65715)
+
+    Connection IDs (thread IDs) above 2^32 were not properly written to the general query log. The method used to write commands to the log (e.g. MYSQL_QUERY_LOG::write) uses a 32-bits wide integer to store the connection ID value, which is actually a 64-bits wide integer value, thus causing the higher bits of the value to be discarded.
+
+* [Bug#65830: utf8_general_cs is not available](http://bugs.mysql.com/bug.php?id=65830)
+
+    The problem is that although the utf8_general_cs collation is enabled in CMake, the config option (HAVE_UTF8_GENERAL_CS) is not being copied over to the configuration header (e.g. config.h) because it lacks a stub in config.h.cmake for CMake to replace with the actual value of the variable.
+
+### Functionality Added or Changed
+
+* Expose current RBR execution state in the SQL Thread state
+
+    The execution of row-based events in a replication slave is not reflected in the SQL Thread state, making it rather difficult to identify long-running events. For example, the execution of a large row-by-row delete event is not immediately identifiable as the replication SQL thread state for most of its duration stays as "Reading event from the relay log".
+    
+    This change adds two new states to the replication slave SQL thread that are used to highlight the event that the SQL thread is executing and, for row-based events, to indicate how many rows have been applied. These will generally look like:
+    
+        Executing Delete_rows event at position 100
+        Handling record 50 of 100 for a Delete_rows event
+    
+    Additionally, the outermost state of a thread state is now saved and restored when inner states are set, so that the overall information of what the thread is doing is not lost.
+
+* Add an event to send column information in RBR
+
+    Although Table_map events include some column metadata information, such as type and length, it lacks the necessary information to fully deduce column's definition and to interpret its values. For example,
+    it lacks information such as the column name, whether an integer type is signed or unsigned, or the character set of string types. This makes it rather difficult for external programs to extract meaningful row data from row-based events.
+    
+    In order to enable external programs to fully deduce the table/column definitions, a new Table_metadata event is added. The purpose of this event is to describe the structure and other properties of the table
+    and its columns, such as name, SQL type name, character set, etc. Each Table_metadata event follows a Table_map. Whether Table_metadata events are written to the binary log can be controlled using the system variable binlog_rows_table_metadata_events.
+
+* Print ISO date and PID with all error log messages.
+
+    The currently available fields that compromise the header of error log messages, which are the date and time, plus the severity of the message, do not provide the enough information to identify discontinuity in reporting or which process generated a message.
+
+    To make such identification possible, this change includes the process ID in the header so that any changes in its value will identify the source (process) of the message and also indicate any discontinuity in reporting.
+    
+    Additionally, the format of the date and time is changed to the ISO format (YYYY-MM-DD hh:mm:ss). The previous format was non-standard and difficult to read.
+
+* Provide the resulting error code for queries printed to the slow log
+
+    The slow query log did not provide enough information to determine if logged SQL statements completed successfully or whether they failed for some reason (e.g. killed). To make this easier, the resulting error number of a slow SQL statement is now printed to the slow query log under the "Error_code:" field.
+
+* Error when creating RBR-safe non-deterministic stored function due to binlog enabled
+
+    Even though the creation of non-deterministic functions can be allowed by enabling log_bin_trust_function_creators, it implies that unsafe functions won't fail at runtime if the binary log format is set to statement. Hence, it makes more sense to allow non-deterministic functions to be created when the binary log format is set row-based. If said functions are invoked at runtime when the binary log format is statement-based, they will fail with an error.
+
+* Use an absolute install name for the shared library on Mac OS X
+
+    In order to allow Apple's Mac OS X dynamic linker to locate the mysqlcient client shared library even if the path where it is installed is not in the default search path, change the shared library install name from just the library filename to the absolute path to the library.
 
 ## <a name="5.5.23.t6.1"></a>Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)
 
