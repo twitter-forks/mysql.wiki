@@ -9,7 +9,7 @@
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
 
-## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.24.t7 (Not yet released)
+## <a name="5.5.25.t7"></a>Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)
 
 See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-24.html) for changes in the upstream release.
 
