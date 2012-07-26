@@ -16,6 +16,7 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
     - [Status Variables](wiki/InnoDB-Status-Variables)
     - [Prefetch Pages](wiki/InnoDB-Prefetch-Pages)
 5. **Replication**
+    - [Binary Log Options and Variables](wiki/Binary-Log-Options-and-Variables)
     - [Dynamic Replication Filters](wiki/Dynamic-Replication-Filter-Settings)
 6. **MySQL Programs**
     - [MySQL Server Startup Script](wiki/MySQL-Server-Startup-Script)
