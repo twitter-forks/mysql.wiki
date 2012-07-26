@@ -62,7 +62,7 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Use an absolute install name for the shared library on Mac OS X
 
-    In order to allow Apple's Mac OS X dynamic linker to locate the mysqlcient client shared library even if the path where it is installed is not in the default search path, change the shared library install name from just the library filename to the absolute path to the library.
+    In order to allow Apple's Mac OS X dynamic linker to locate the mysqlclient shared library even if the path where it is installed is not in the default search path, change the shared library install name from just the library filename to the absolute path to the library.
 
 ## <a name="5.5.23.t6.1"></a>Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)
 
