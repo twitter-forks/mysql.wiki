@@ -58,7 +58,7 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Error when creating RBR-safe non-deterministic stored function due to binlog enabled
 
-    Even though the creation of non-deterministic functions can be allowed by enabling log_bin_trust_function_creators, it implies that unsafe functions won't fail at runtime if the binary log format is set to statement. Hence, it makes more sense to allow non-deterministic functions to be created when the binary log format is set row-based. If said functions are invoked at runtime when the binary log format is statement-based, they will fail with an error.
+    Even though the creation of non-deterministic functions can be allowed by enabling log_bin_trust_function_creators, the option also implies that executing such functions is allowed even if the binary log format is set to statement. If the binary log format is set to row-based, creating and executing non-deterministic functions shouldn't pose any problems. Hence, this change allows non-deterministic functions to be created when the binary log format is set row-based. If said functions are invoked at runtime when the binary log format is statement-based, they will fail with an error.
 
 * Use an absolute install name for the shared library on Mac OS X
 
