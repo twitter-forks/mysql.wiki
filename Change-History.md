@@ -17,7 +17,7 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * [Bug#65715: Wrong connection ID (thread ID) in the general and slow query logs](http://bugs.mysql.com/bug.php?id=65715)
 
-    Connection IDs (thread IDs) above 2^32 were not properly written to the general query log. The method used to write commands to the log (e.g. MYSQL_QUERY_LOG::write) uses a 32-bits wide integer to store the connection ID value, which is actually a 64-bits wide integer value, thus causing the higher bits of the value to be discarded.
+    Connection IDs (thread IDs) above 2^32 were not being properly written to the general query log. The method used to write commands to the log (e.g. MYSQL_QUERY_LOG::write) uses a 32-bits wide integer to store the connection ID value, which is actually a 64-bits wide integer value, thus causing the higher bits of the value to be discarded.
 
 * [Bug#65830: utf8_general_cs is not available](http://bugs.mysql.com/bug.php?id=65830)
 
@@ -38,11 +38,10 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Add an event to send column information in RBR
 
-    Although Table_map events include some column metadata information, such as type and length, it lacks the necessary information to fully deduce column's definition and to interpret its values. For example,
+    Although _Table_map_ events include some column metadata information, such as type and length, it lacks the necessary information to fully deduce column's definition and to interpret its values. For example,
     it lacks information such as the column name, whether an integer type is signed or unsigned, or the character set of string types. This makes it rather difficult for external programs to extract meaningful row data from row-based events.
     
-    In order to enable external programs to fully deduce the table/column definitions, a new Table_metadata event is added. The purpose of this event is to describe the structure and other properties of the table
-    and its columns, such as name, SQL type name, character set, etc. Each Table_metadata event follows a Table_map. Whether Table_metadata events are written to the binary log can be controlled using the system variable binlog_rows_table_metadata_events.
+    In order to enable external programs to fully deduce the table/column definitions, a new _Table_metadata_ event is added. The purpose of this event is to describe the structure and other properties of the table and its columns, such as name, SQL type name, character set, etc. Each Table_metadata event follows a Table_map. Whether Table_metadata events are written to the binary log can be controlled using the system variable binlog_rows_table_metadata_events.
 
 * Print ISO date and PID with all error log messages.
 
