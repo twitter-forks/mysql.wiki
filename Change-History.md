@@ -205,7 +205,7 @@ See also [Changes in MySQL 5.5.20](http://dev.mysql.com/doc/refman/5.5/en/news-5
 * MYSQL-39: Accessing innodb_buffer_page is very slow
 
     Temporary MyISAM tables, which are used to internally store the contents of large `INFORMATION_SCHEMA` tables, were being created using the static (fixed-length row) MyISAM storage format, which causes `CHAR` and `VARCHAR` columns to be padded to the column width.
-Given that the `INNODB_BUFFER_PAGE` table has a few large `VARCHAR` columns, and depending on the size of the buffer pool, this behavior would lead to large (tens of gigabyte) temporary tables being written to disk. Such temporary tables are now stored using the dynamic format, which uses significantly less disk space.
+Given that the `INNODB_BUFFER_PAGE` table has a few large `VARCHAR` columns, and depending on the size of the buffer pool, this behavior would lead to large (tens of gigabytes) temporary tables being written to disk. Such temporary tables are now stored using the dynamic format, which uses significantly less disk space.
 
 * MYSQL-38: Counters in innodb_buffer_pool_stats seem broken
 
