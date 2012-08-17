@@ -17,15 +17,15 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * [Bug#65715: Wrong connection ID (thread ID) in the general and slow query logs](http://bugs.mysql.com/bug.php?id=65715)
 
-    Connection IDs (thread IDs) above 2^32 were not being properly written to the general query log. The method used to write commands to the log (e.g. MYSQL_QUERY_LOG::write) uses a 32-bits wide integer to store the connection ID value, which is actually a 64-bits wide integer value, thus causing the higher bits of the value to be discarded.
+    Connection IDs (thread IDs) above 2^32 were not being properly written to the general query log. The method used to write commands to the log (e.g. `MYSQL_QUERY_LOG::write`) uses a 32-bits wide integer to store the connection ID value, which is actually a 64-bits wide integer value, thus causing the higher bits of the value to be discarded.
 
 * [Bug#65830: utf8_general_cs is not available](http://bugs.mysql.com/bug.php?id=65830)
 
-    The problem is that although the utf8_general_cs collation is enabled in CMake, the config option (HAVE_UTF8_GENERAL_CS) is not being copied over to the configuration header (e.g. config.h) because it lacks a stub in config.h.cmake for CMake to replace with the actual value of the variable.
+    The problem is that although the `utf8_general_cs` collation is enabled in CMake, the config option (`HAVE_UTF8_GENERAL_CS`) is not being copied over to the configuration header (e.g. config.h) because it lacks a stub in config.h.cmake for CMake to replace with the actual value of the variable.
 
 ### Functionality Added or Changed
 
-* Expose current RBR execution state in the SQL Thread state
+* Expose current row-based replication (RBR) execution state in the SQL Thread state
 
     The execution of row-based events in a replication slave is not reflected in the SQL Thread state, making it rather difficult to identify long-running events. For example, the execution of a large row-by-row delete event is not immediately identifiable as the replication SQL thread state for most of its duration stays as "Reading event from the relay log".
 
@@ -38,9 +38,9 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Add an event to send column information in RBR
 
-    Although _Table_map_ events include some column metadata information, such as type and length, it lacks the necessary information to fully deduce column's definition and to interpret its values. For example, it lacks information such as the column name, whether an integer type is signed or unsigned, or the character set of string types. This makes it rather difficult for external programs to extract meaningful row data from row-based events.
+    Although `Table_map` events include some column metadata information, such as type and length, they lack the necessary information to fully deduce a column's definition and to interpret its values. For example, information such as the column name, whether an integer type is signed or unsigned, or the character set of string types, is missing. This makes it difficult for external programs to extract meaningful row data from row-based events.
 
-    In order to enable external programs to fully deduce the table/column definitions, a new _Table_metadata_ event is added. The purpose of this event is to describe the structure and other properties of the table and its columns, such as name, SQL type name, character set, etc. Each Table_metadata event follows a Table_map. Whether Table_metadata events are written to the binary log can be controlled using the system variable binlog_rows_table_metadata_events.
+    In order to enable external programs to fully deduce the table/column definitions, a new `Table_metadata` event is added. The purpose of this event is to describe the structure and other properties of the table and its columns, such as name, SQL type name, character set, etc. Each `Table_metadata` event follows a `Table_map`. Whether `Table_metadata` events are written to the binary log can be controlled using the system variable `binlog_rows_table_metadata_events`.
 
 * Print ISO date and PID with all error log messages.
 
@@ -52,15 +52,15 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Provide the resulting error code for queries printed to the slow log
 
-    The slow query log did not provide enough information to determine if logged SQL statements completed successfully or whether they failed for some reason (e.g. killed). To make this easier, the resulting error number of a slow SQL statement is now printed to the slow query log under the _Error_code_ field.
+    The slow query log did not provide enough information to determine if logged SQL statements completed successfully or whether they failed for some reason (e.g. they were killed). To make this easier, the resulting error number of a slow SQL statement is now printed to the slow query log in the `Error_code` field.
 
-* Error when creating RBR-safe non-deterministic stored function due to binlog enabled
+* Error when creating RBR-safe non-deterministic stored function due when binary logging is enabled
 
-    Even though the creation of non-deterministic functions can be allowed by enabling log_bin_trust_function_creators, enabling the option also implies that executing such functions is allowed even if the binary log format is set to statement. If the binary log format is set to row-based, creating and executing non-deterministic functions shouldn't pose any problems. Hence, this change allows non-deterministic functions to be created when the binary log format is set to row-based. If said functions are invoked at runtime when the binary log format is statement-based, they will fail with an error.
+    Even though the creation of non-deterministic functions can be allowed by enabling `log_bin_trust_function_creators`, enabling the option also implies that executing such functions is allowed even if the binary log format is set to statement. If the binary log format is set to row-based, creating and executing non-deterministic functions shouldn't pose any problems. Hence, this change allows non-deterministic functions to be created when the binary log format is set to row-based. If said functions are invoked at runtime when the binary log format is statement-based, they will fail with an error.
 
 * Use an absolute install name for the shared library on Mac OS X
 
-    In order to allow Apple's Mac OS X dynamic linker to locate the mysqlclient shared library even if the path where it is installed is not in the default search path, change the shared library install name from just the library filename to the absolute path to the library.
+    In order to allow Apple's Mac OS X dynamic linker to locate the `mysqlclient` shared library even if the path where it is installed is not in the default search path, change the shared library install name from just the library filename to the absolute path to the library.
 
 ## <a name="5.5.23.t6.1"></a>Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)
 
@@ -82,19 +82,19 @@ See also [Changes in MySQL 5.5.23](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * [Bug#65310: Crash with partition pruning and impossible condition](http://bugs.mysql.com/bug.php?id=65310)
 
-    Reading from a partitioned table using a impossible (e.g. where, between, etc) condition could lead to a crash if all partitions are pruned and the optimizer attempts to obtain the number of rows in the table.  The problem occurs because even though no partitions are used, the optimizer might still attempt to perform (e.g. range) analysis where an estimate of the the number of rows is needed, but the partition storage engine wasn't prepared to provide it.
+    Reading from a partitioned table using an impossible (e.g. `WHERE`, `BETWEEN`, etc.) condition could lead to a crash if all partitions are pruned and the optimizer attempts to obtain the number of rows in the table.  The problem occurs because even though no partitions are used, the optimizer might still attempt to perform (e.g. using range) analysis where an estimate of the the number of rows is needed, but the partition storage engine wasn't prepared to provide it.
 
 ### Functionality Added or Changed
 
 * Add partitioning functions for YMD and YMDH or equivalent
 
-    Added a UTC_EXTRACT(unit FROM date) function that extracts parts from a date and returns them as an integer in a specified format. The function is modeled after EXTRACT(), but differs in that it uses UTC for all of its calculations. The supported unit specifiers are YEAR_MONTH_DAY and YEAR_MONTH_DAY_HOUR, which returns a representation of the date argument as a value in the YYYYMMDD or YYYYMMDDHH format.
+    Added a `UTC_EXTRACT(unit FROM date)` function that extracts parts from a date and returns them as an integer in a specified format. The function is modeled after `EXTRACT()`, but differs in that it uses UTC for all of its calculations. The supported unit specifiers are `YEAR_MONTH_DAY` and `YEAR_MONTH_DAY_HOUR`, which return a representation of the date argument as a value in the YYYYMMDD or YYYYMMDDHH format, respectively.
 
-    This function is intended to facilitate partitioning by days, specially when applied to TIMESTAMP values. It allows partitions to be named in a more human-readable format like YYYYMMDD.
+    This function is intended to facilitate partitioning by days, especially when applied to `TIMESTAMP` values. It allows partitions to be named in a more human-readable format (such as YYYYMMDD).
 
-* Export the last know good binlog position as a status variable from InnoDB
+* Export the last know good binary log position as a status variable from InnoDB
 
-    Introduced two new status variables that export the master binary log name and position of a slave as stored by InnoDB. Whenever the SQL thread commits a transaction, InnoDB also commits the master binary log name and position to the system tablespace. Now this information can be retrieved through the Innodb_mysql_master_log_file and Innodb_mysql_master_log_pos status variables.
+    Introduced two new status variables that export the master binary log name and position of a slave as stored by InnoDB. Whenever the SQL thread commits a transaction, InnoDB also commits the master binary log name and position to the system tablespace. Now this information can be retrieved through the `Innodb_mysql_master_log_file` and `Innodb_mysql_master_log_pos` status variables.
 
 * Report counters for InnoDB corruption events so that they are alertable
 
@@ -124,15 +124,15 @@ See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * [Bug#65030: Innodb_buffer_pool_pages_flushed reports incorrect number of flushed pages](http://bugs.mysql.com/bug.php?id=65030)
 
-    The internal counter for the number of flushed pages (srv_buf_pool_flushed) was being incremented twice, once in buf_flush_batch() and again in buf_flush_common().
+    The internal counter for the number of flushed pages (`srv_buf_pool_flushed`) was being incremented twice, once in `buf_flush_batch()` and again in `buf_flush_common()`.
 
 * [Bug#65061: LRU flush rate calculation is based on invalid values](http://bugs.mysql.com/bug.php?id=65061)
 
-    The internal counter for the number of pages flushed as part of LRU flushing was being incremented twice, once in buf_flush_LRU_list_batch() and again in buf_flush_common(). This could lead to an incorrect calculation of the rate at which LRU flush is happening, which might later affect the statistics associated with adaptive flushing.
+    The internal counter for the number of pages flushed as part of LRU flushing was being incremented twice, once in `buf_flush_LRU_list_batch()` and again in `buf_flush_common()`. This could lead to an incorrect calculation of the rate at which LRU flush is happening, which might later affect the statistics associated with adaptive flushing.
 
 * Potential security issue with Oracle MySQL
 
-    If, for whatever reason, the memcmp() call in check_scramble() returns a value with the 8 rightmost bits set to zero (e.g. 256), an invalid password could be accepted during authentication.
+    If, for whatever reason, the `memcmp()` call in `check_scramble()` returns a value with the 8 rightmost bits set to zero (e.g. 256), an invalid password could be accepted during authentication.
 
 ### Functionality Added or Changed
 
