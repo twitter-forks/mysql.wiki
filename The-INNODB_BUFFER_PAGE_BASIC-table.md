@@ -1,0 +1,1 @@
+The `INNODB_BUFFER_PAGE_BASIC` table holds information about each index page in the InnoDB buffer pool.
