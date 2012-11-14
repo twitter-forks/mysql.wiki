@@ -21,8 +21,7 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
 6. **MySQL Programs**
     - [MySQL Server Startup Script](wiki/MySQL-Server-Startup-Script)
 7. **INFORMATION_SCHEMA Tables**
-    - [The `INNODB_BUFFER_PAGE` Table](http://dev.mysql.com/doc/refman/5.6/en/innodb-buffer-page-table.html)
-    - [The `INNODB_BUFFER_PAGE_LRU` Table](http://dev.mysql.com/doc/refman/5.6/en/innodb-buffer-page-lru-table.html)
-    - [The `INNODB_BUFFER_POOL_STATS` Table](http://dev.mysql.com/doc/refman/5.6/en/innodb-buffer-pool-stats-table.html)
+    - [The `INNODB_BUFFER_PAGE` Table](wiki/The-INNODB_BUFFER_PAGE-table)
+    - [The `INNODB_BUFFER_PAGE_BASIC` Table](wiki/The-INNODB_BUFFER_PAGE_BASIC-table)
 8. [Statement Timeout](wiki/Statement-Timeout)
 9. [Change History](wiki/Change-History)
