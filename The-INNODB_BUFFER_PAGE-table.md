@@ -11,7 +11,7 @@ The [INNODB_BUFFER_PAGE](http://dev.mysql.com/doc/refman/5.5/en/innodb-buffer-pa
 </tr>
 <tr>
 <td> DIRECTION </td>
-<td> Direction of inserts into an index page (e.g. "LEFT", "RIGHT" or NULL). </td>
+<td> Direction of inserts into an index page (e.g. "LEFT", "RIGHT", "NO_DIRECTION" or NULL). </td>
 </tr>
 <tr>
 <td> N_DIRECTION </td>
