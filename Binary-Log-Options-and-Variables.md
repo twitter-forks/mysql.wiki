@@ -31,7 +31,7 @@ System variables for controlling binary logging.
 </tbody>
 </tbody></table>
 
-### <a name="binlog_rows_table_metadata_events"></a><a name="binlog_rows_table_metadata_events"></a>binlog_rows_table_metadata_events</h3>
+### <a name="binlog_rows_table_metadata_events"></a>binlog_rows_table_metadata_events
 
 Write Table_metadata events to the binary log.
 
@@ -74,7 +74,7 @@ Write Table_metadata events to the binary log.
 </tr>
 </tbody></table>
 
-### <a name="expire_logs_days"></a><a name="expire_logs_days"></a>expire_logs_days</h3>
+### <a name="expire_logs_days"></a>expire_logs_days
 
 The number of days for automatic binary log file removal. The value can be specified to a fraction of one day. For example, 12 hours can be expressed as 0.5 day.
 
