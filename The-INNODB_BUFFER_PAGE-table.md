@@ -1,0 +1,1 @@
+The `INNODB_BUFFER_PAGE` table holds information about each page in the InnoDB buffer pool.
