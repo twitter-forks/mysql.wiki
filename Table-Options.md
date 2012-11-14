@@ -13,15 +13,15 @@ Table options are used to optimize the behavior of a table.
         table_option { "," table_option }
 
     table_option:
-        [[MIN_PAGES [=] value
+        [[<a href="#min_pages">MIN_PAGES</a]] [=] value
       | [...]
 
     alter_table_options:
         alter_table_option { "," alter_table_option }
 
     alter_table_option:
-        LOCK [=] EXCLUSIVE
-      | NO_WAIT
+        [[<a href="#lock">LOCK</a]] [=] EXCLUSIVE
+      | [[<a href="#no_wait">NO_WAIT</a]]
       | [...]
 
 The table_option rule signifies a table option of the kind that can be used in a `CREATE TABLE` or `ALTER TABLE` statement. The alter_table_option rule signifies options that can only be used in an `ALTER TABLE` statement.
