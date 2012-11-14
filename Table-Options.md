@@ -6,6 +6,7 @@ Table options are used to optimize the behavior of a table.
 
     alter_specification:
         table_options
+      | alter_table_options
       | ADD [...]
 
     table_options:
@@ -15,10 +16,26 @@ Table options are used to optimize the behavior of a table.
         MIN_PAGES [=] value
       | [...]
 
+    alter_table_options:
+        alter_table_option [[,] alter_table_option] ...]
+
+    alter_table_option:
+        LOCK [=] {EXCLUSIVE}
+      | NO_WAIT
+      | [...]
+
 The table_option rule signifies a table option of the kind that can be used in a `CREATE TABLE` or `ALTER TABLE` statement.
+
+* `NO_WAIT`
+
+  The `NO_WAIT` is set, conflicting locks requests that would normally block (while the table is being altered) are aborted instead.
 
 * `MIN_PAGES`
 
     In the case of a `CREATE TABLE` statement, `MIN_PAGES` specifies the initial size, in pages, of InnoDB per-table tablespaces. In the case of an `ALTER TABLE` statement, `MIN_PAGES` extends the tablespace to the desired size. If the tablespace is large enough already, nothing changes.
 In order to retain forward compatibility in FRM files, `MIN_PAGES` is implemented as an alias for `MIN_ROWS`. Using `MIN_ROWS` has the same effect as `MIN_PAGES`. If the `MIN_PAGES` option is used in a `CREATE TABLE` statement that is logged to the binary log, the `MIN_PAGES` option is also used in the statement that is sent to slaves.
 The option is only meaningful if `innodb_file_per_table` is enabled.
+
+* `LOCK`
+
+    The `LOCK` clause can be used to enforce a specific lock mode for an alter table operation. The only supported lock mode parameter is `EXCLUSIVE`, which will block any attempts to read or write to the table while the operation is in progress.
