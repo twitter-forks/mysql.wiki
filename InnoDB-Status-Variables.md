@@ -127,6 +127,21 @@ Status variables that provide information about the InnoDB storage engine.
 <td> Global </td>
 </tr>
 <tr>
+<td> <a href="#Innodb_page_merges">Innodb_page_merges</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_page_reorganizes">Innodb_page_reorganizes</a> </td>
+<td> String </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_page_splits">Innodb_page_splits</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
 <td> <a href="#Innodbtablespacefilesopen">Innodb_tablespace_files_open</a> </td>
 <td> Numeric </td>
 <td> Global </td>
@@ -238,6 +253,18 @@ Status variables that provide information about the InnoDB storage engine.
 * <a name="Innodb_mysql_master_log_pos"></a><tt>Innodb_mysql_master_log_pos</tt>
 
     The position in the master binary log file to which the SQL thread has read and executed an InnoDB transaction, marking the start of the next transaction or event to be processed. If the system tablespace does not contain the replication information, the value defaults to an empty string.
+
+* <a name="Innodb_page_merges"></a><tt>Innodb_page_merges</tt>
+
+    Number of page merge operations. Also represents the number of pages merged.
+
+* <a name="Innodb_page_reorganizes"></a><tt>Innodb_page_reorganizes</tt>
+
+    Number of page reorganization operations. Also represents the number of pages reorganized.
+
+* <a name="Innodb_page_splits"></a><tt>Innodb_page_splits</tt>
+
+    Number of page split operations. Also represents the number of pages split.
 
 * <a name="Innodbtablespacefilesopen"></a><tt>Innodb_tablespace_files_open</tt>
 
