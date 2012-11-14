@@ -28,7 +28,7 @@ The table_option rule signifies a table option of the kind that can be used in a
 
 * `NO_WAIT`
 
-  The `NO_WAIT` is set, conflicting locks requests that would normally block (while the table is being altered) are aborted instead.
+  If `NO_WAIT` is set, conflicting locks requests that would normally block (while the table is being altered) are aborted instead.
 
 * `MIN_PAGES`
 
