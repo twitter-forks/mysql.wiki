@@ -1,1 +1,1 @@
-The `INNODB_BUFFER_PAGE` table holds information about each page in the InnoDB buffer pool.
+The [INNODB_BUFFER_PAGE](http://dev.mysql.com/doc/refman/5.5/en/innodb-buffer-page-table.html) table holds information about each page in the InnoDB buffer pool.
