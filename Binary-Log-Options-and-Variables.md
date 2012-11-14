@@ -19,10 +19,21 @@ System variables for controlling binary logging.
 <td> Global, Session </td>
 <td> Yes </td>
 </tr>
+<tr>
+<td> <a href="#expire_logs_days">expire_logs_days</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
 </tbody>
 </tbody></table>
 
 ### <a name="binlog_rows_table_metadata_events"></a><a name="binlog_rows_table_metadata_events"></a>binlog_rows_table_metadata_events</h3>
+
+Write Table_metadata events to the binary log.
 
 <table><tbody>
 <tr>
@@ -63,4 +74,45 @@ System variables for controlling binary logging.
 </tr>
 </tbody></table>
 
-Write Table_metadata events to the binary log.
+### <a name="expire_logs_days"></a><a name="expire_logs_days"></a>expire_logs_days</h3>
+
+The number of days for automatic binary log file removal. The value can be specified to a fraction of one day. For example, 12 hours can be expressed as 0.5 day.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-expire_logs_days </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> expire_logs_days </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, expire_logs_days </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> expire_logs_days </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Decimal </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> [0, 99] </td>
+</tr>
+</tbody></table>
