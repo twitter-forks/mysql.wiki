@@ -68,7 +68,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 <tr>
 <th> Valid Values </th>
-<td> 0 .. (2^64)-1 </td>
+<td> [0, (2^64)-1] </td>
 </tr>
 </tbody></table>
 

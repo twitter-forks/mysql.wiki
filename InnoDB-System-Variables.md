@@ -140,7 +140,7 @@ Minimum age (since the last flush) of pages to be flushed from the buffer pool i
 </tr>
 <tr>
 <th> Valid Values </th>
-<td> 0 .. 2^32 </td>
+<td> [0, 2^32] </td>
 </tr>
 </tbody></table>
 
