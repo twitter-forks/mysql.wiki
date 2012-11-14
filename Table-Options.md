@@ -2,7 +2,7 @@ Table options are used to optimize the behavior of a table.
 
     CREATE [...] tbl_name (create_definition, ...) [table_options]
 
-    ALTER [...] TABLE tbl_name [alter_specification { "," alter_specification}]
+    ALTER [...] TABLE tbl_name [alter_specification { "," alter_specification }]
 
     alter_specification:
         table_options
