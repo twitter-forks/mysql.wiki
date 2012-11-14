@@ -1,4 +1,4 @@
-The [INNODB_BUFFER_PAGE](http://dev.mysql.com/doc/refman/5.5/en/innodb-buffer-page-table.html) table holds information about each page in the InnoDB buffer pool.
+The [INNODB_BUFFER_PAGE](http://dev.mysql.com/doc/refman/5.5/en/innodb-buffer-page-table.html) table holds information about each page in the InnoDB buffer pool. Twitter MySQL supports the following additional columns.
 
 <table><tbody>
 <tr>
