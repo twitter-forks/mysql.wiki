@@ -37,6 +37,24 @@ InnoDB-related command options and system variables. Boolean system variables ca
 <td> Global </td>
 <td> Yes </td>
 </tr>
+<tr>
+<td> <a href="#innodb_index_fill_factor">innodb_index_fill_factor</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> No </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <a href="#innodb_segment_fill_factor">innodb_segment_fill_factor</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> No </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
 </tbody>
 </tbody></table>
 
@@ -166,5 +184,91 @@ Specifies whether flushing a page from the InnoDB buffer pool also flushes other
 <tr>
 <th> Valid Values </th>
 <td> ON, OFF </td>
+</tr>
+</tbody></table>
+
+### <a name="innodb_index_fill_factor"></a><a name="innodb_index_fill_factor"></a> innodb_index_fill_factor </h3>
+
+Specifies the percentage of how much to fill a leaf page when inserting data, the remaining space being reserved to accommodate row expansion.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-innodb_index_fill_factor </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> innodb_index_fill_factor </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, innodb_index_fill_factor </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> innodb_index_fill_factor </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 94 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> [0, 100] </td>
+</tr>
+</tbody></table>
+
+### <a name="innodb_segment_fill_factor"></a><a name="innodb_segment_fill_factor"></a> innodb_segment_fill_factor </h3>
+
+Specifies the percentage of space on a segment to be used, reserving the remainder as free space for future data growth.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-innodb_segment_fill_factor </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> innodb_segment_fill_factor </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, innodb_segment_fill_factor </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> innodb_segment_fill_factor </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 88 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> [0, 100] </td>
 </tr>
 </tbody></table>
