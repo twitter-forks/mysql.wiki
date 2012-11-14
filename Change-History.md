@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)](#5.5.28.t8)
 * [Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)](#5.5.24.t7)
 * [Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)](#5.5.23.t6.1)
 * [Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)](#5.5.23.t6)
@@ -8,6 +9,86 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.28.t8"></a>Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)
+
+See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-28.html) for changes in the upstream release.
+
+### Bugs Fixed
+
+* [Bug#67156: Sporadic query cache related crash in pthread_rwlock_init()](http://bugs.mysql.com/bug.php?id=67156)
+
+    Reinitializing the query cache could lead to a crash inside pthread_rwlock_init() on Mac OS X.
+
+* [Bug#67433: Using SET GLOBAL SQL_LOG_BIN should not be allowed](http://bugs.mysql.com/bug.php?id=67433)
+
+    Earlier in MySQL 5.5 development cycle, the SQL_LOG_BIN variable was made to be both global and session-scoped, instead of only session as it was in previous releases. The problem is that usage of SQL_LOG_BIN at the global scope can be quite dangerous, potentially leading to data loss with binary logging being disabled for new (and unrelated) sessions.
+
+    This changes makes SQL_LOG_BIN once again a session-only variable, generating an error if it is used with SET GLOBAL.
+
+* [Bug#67476: Innodb_buffer_pool_read_ahead_evicted is inaccurate](http://bugs.mysql.com/bug.php?id=67476)
+
+    If a page being read into the buffer pool is made "young" (moved to the head of the LRU), its time of first access was not being properly set. When the page eventually gets evicted, it would be counted as a read-ahead page that was evicted without having been accessed by queries. This lack of access time could also affect linear read-ahead, potentially causing InnoDB to calculate multiple times whether to trigger read-ahead whenever the page was accessed.
+
+* Gracefully handle errors when disarming a statement timer.
+
+    If the timer for a statement timeout cannot be properly disarmed, assume that the timer might be pending.
+
+### Functionality Added or Changed
+
+* Lightweight I_S table to hold basic information about each page in the InnoDB buffer pool
+
+    Retrieving page information from the I_S table `INNODB_BUFFER_PAGE` can become computationally expensive in terms of time and and disk storage since the temporary table that is created to materialize the table is populated with all fields, some of which are very large (table name, column, etc.).
+
+    Since, currently, the main use case of the table is to export a list of space and page numbers from the buffer pool, this change introduces a new I_S table, named `INNODB_BUFFER_PAGE_BASIC`, that only holds these particular fields for each index page in the buffer pool.
+
+* Increase time resolution of expire_logs_days
+
+    In some scenarios, it is necessary to purge the binary logs more frequently than once a day. In these cases, @@expire_logs_days cannot be used for automatic binary log file removal because of its whole-day resolution.
+
+    In order to allow for more fine-grained control over the automatic removal period, the type of the @@expire_logs_days variable is changed to decimal where the fractional part represents the fraction of one day. For example, 12 hours can be expressed as 0.5 day.
+
+* Thread state is "query end" while blocked writing to binary log
+
+    When binary logging is enable, the thread state is set to "query end" most recently before writing to the binary log, so any time taken in that (due to contention or I/O) shows up as "query end" which makes it difficult to determine what is the current state of the thread.
+
+    This change introduces new and more appropriate thread states that are set in any binary log related activities that may take time. For example, now whenever an event is being writing to the binary log, the thread state is set to "Writing an event to the binary log".
+
+* Add new InnoDB status variables for InnoDB B-tree node operations
+
+    Introduced new counters for InnoDB b-tree page operations such as page split, merge and reorganization.
+
+* A non-blocking mode for ALTER TABLE
+
+    While an `ALTER TABLE` is executing, writes to the table whose definition is being changed are blocked until the operation completes or a lock wait timeout occurs.
+
+    In a sharded system, it would be better if conflicting operations were aborted rather than blocked, thereby eliminating delays due to lock waits and allowing them to be redirect to another shard.
+
+    In order to allow for this behavior, this change introduces a new `ALTER TABLE` option named `NO_WAIT`. When `NO_WAIT` is set, conflicting locks requests that would normally block are aborted instead.
+
+* ALTER TABLE in exclusive mode
+
+    In certain cases, it is desirable to control the lock mode to be used for an `ALTER TABLE` operation, especially in a scenario where it is appropriate to restrict access to the table while the operation is in progress.
+
+    This change adds a `LOCK` clause to `ALTER TABLE`, that can be used to enforce a specific lock mode for an alter table operation. The only supported lock mode parameter is `EXCLUSIVE` and is meant to be used in conjunction with `NO_WAIT` to abort any attempts to use a table while its structure is being changed.
+
+* Expose the level of each B-tree page in the buffer pool
+
+    Although the `INNODB_BUFFER_PAGE` table shows the number of records within a page, it is not clear whether these records are row data or internal b-tree pointers. For this reason, a new `LEVEL` column is introduced which shows the level of a page in the B-tree.
+
+    Additionally, the direction of insertion encoded in InnoDB data pages is now available in the `DIRECTION` column, and the number of consecutive inserts in that direction is available in the `N_DIRECTION` column. These columns are useful to determine whether records are being inserted in an ascending or descending sequence.
+
+* Expose the segment fill factor as a configurable setting
+
+    When allocating a page from a segment, InnoDB has an internal fill factor setting that is used to decide whether to allocate a new extent or to use an unused page. In short, the segment fill factor is used to determine how full to make the segment before extending it.
+
+    This change introduces a new variable named `innodb_segment_fill_factor` that can be used to control the fill factor. Its value specifies the percentage of space on a segment to be used, reserving the remainder as free space for future growth.
+
+* Expose the index fill factor as a configurable setting
+
+    When extending a clustered index to the left or right, InnoDB attempts to fill leaf pages only up to a certain percentage (known as the fill factor), at which point the page is split. The remaining space is reserved for updating rows belonging to the page, attempting to make it likely that an updated row will be stored on the same page.
+
+    This change introduces a new variable name `innodb_index_fill_factor` that can be used to control the fill factor for clustered indexes. Its value specifies the percentage of space on a leaf page to be used, reserving the remainder as free space.
 
 ## <a name="5.5.24.t7"></a>Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)
 
