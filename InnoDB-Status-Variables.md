@@ -133,7 +133,7 @@ Status variables that provide information about the InnoDB storage engine.
 </tr>
 <tr>
 <td> <a href="#Innodb_page_reorganizes">Innodb_page_reorganizes</a> </td>
-<td> String </td>
+<td> Numeric </td>
 <td> Global </td>
 </tr>
 <tr>
