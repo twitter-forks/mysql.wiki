@@ -28,7 +28,9 @@ The table_option rule signifies a table option of the kind that can be used in a
 
 * `NO_WAIT`
 
-  If `NO_WAIT` is set, conflicting locks requests that would normally block (while the table is being altered) are aborted instead.
+  If `NO_WAIT` is set, conflicting locks requests that would normally block (while the table is being altered) are aborted instead. An aborted lock request results in the following error being returned to the client:
+
+    ERROR 1689 (ER_LOCK_ABORTED): Wait on a lock was aborted due to a conflicting lock
 
 * `MIN_PAGES`
 
