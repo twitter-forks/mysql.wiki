@@ -43,7 +43,9 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
-### <a name="maxstatementtime"></a>&#45;-max_statement_time=value</h3>
+### <a name="maxstatementtime"></a>&#45;-max_statement_time=value
+
+The number of milliseconds to wait for a statement to execute, after which it is interrupted. This timeout applies only to top-level statements.
 
 <table><tbody>
 <tr>
@@ -72,9 +74,9 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 </tr>
 </tbody></table>
 
-The number of milliseconds to wait for a statement to execute, after which it is interrupted. This timeout applies only to top-level statements.
+### <a name="minidump_dir"></a>&#45;-minidump_dir=value
 
-### <a name="minidump_dir"></a>&#45;-minidump_dir=value</h3>
+The name of the directory where minidumps are created. The default value is initialized `tmpdir`.
 
 <table><tbody>
 <tr>
@@ -99,9 +101,9 @@ The number of milliseconds to wait for a statement to execute, after which it is
 </tr>
 </tbody></table>
 
-The name of the directory where minidumps are created. The default value is initialized `tmpdir`.
+### <a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]
 
-### <a name="protocolmode"></a>&#45;-protocol-mode=value[,value[,value...]]</h3>
+The current server protocol mode, which can be set dynamically.
 
 <table><tbody>
 <tr>
@@ -148,9 +150,9 @@ The name of the directory where minidumps are created. The default value is init
 </tr>
 </tbody></table>
 
-The current server protocol mode, which can be set dynamically.
+### </a><a name="superonly"></a>&#45;-super-only
 
-### </a><a name="superonly"></a>&#45;-super-only</h3>
+Whether the server permits non-superusers to execute statements.
 
 <table><tbody>
 <tr>
@@ -195,5 +197,3 @@ The current server protocol mode, which can be set dynamically.
 </td>
 </tr>
 </tbody></table>
-
-Whether the server permits non-superusers to execute statements.
