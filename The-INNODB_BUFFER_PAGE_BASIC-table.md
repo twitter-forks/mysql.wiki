@@ -1,4 +1,4 @@
-The `INNODB_BUFFER_PAGE_BASIC` table provides a simple and fast way to retrieve the set of index pages in the InnoDB buffer pool. It is basically a more lightweight variation of [`INNODB_BUFFER_PAGE`](http://dev.mysql.com/doc/refman/5.5/en/innodb-buffer-page-table.html).
+The `INNODB_BUFFER_PAGE_BASIC` table provides a simple and fast way to retrieve the set of index pages in the InnoDB buffer pool. It is basically a more lightweight variation of [`INNODB_BUFFER_PAGE`](http://dev.mysql.com/doc/refman/5.5/en/innodb-buffer-page-table.html) that minimizes the amount of data that needs to be processed and materialized.
 
 <table><tbody>
 <tr>
