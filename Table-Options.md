@@ -24,7 +24,7 @@ Table options are used to optimize the behavior of a table.
       | [[<a href="#no_wait">NO_WAIT</a]]
       | [...]
 
-The table_option rule signifies a table option of the kind that can be used in a `CREATE TABLE` or `ALTER TABLE` statement. The alter_table_option rule signifies options that can only be used in an `ALTER TABLE` statement.
+The table_option rule signifies a table option of the kind that can be used in a `CREATE TABLE` or `ALTER TABLE` statement, while the alter_table_option rule signifies options that can only be used in an `ALTER TABLE` statement.
 
 ### <a name="no_wait"></a> `NO_WAIT`
 
