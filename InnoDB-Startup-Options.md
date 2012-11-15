@@ -11,7 +11,7 @@ InnoDB-related startup command options. Boolean options can be enabled at server
 <th> Dynamic </th>
 </tr>
 <tr>
-<td> <a href="#innodbbufferpoolpopulate">innodb_buffer_pool_populate</a> </td>
+<td> <a href="#innodb_buffer_pool_populate">innodb_buffer_pool_populate</a> </td>
 <td> Yes </td>
 <td> Yes </td>
 <td> Yes </td>
@@ -22,7 +22,9 @@ InnoDB-related startup command options. Boolean options can be enabled at server
 </tbody>
 </tbody></table>
 
-### <a name="innodbbufferpoolpopulate"></a><a name="innodbbufferpoolpopulate"></a>innodb_buffer_pool_populate</h3>
+### <a name="innodb_buffer_pool_populate"></a>innodb_buffer_pool_populate
+
+Preallocate (pre-fault) the page frames required for the mapping established by the buffer pool memory region.
 
 <table><tbody>
 <tr>
@@ -62,5 +64,3 @@ InnoDB-related startup command options. Boolean options can be enabled at server
 <td> ON </td>
 </tr>
 </tbody></table>
-
-Preallocate (pre-fault) the page frames required for the mapping established by the buffer pool memory region.
