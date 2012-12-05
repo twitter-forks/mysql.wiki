@@ -16,17 +16,17 @@ See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ### Bugs Fixed
 
-* [Bug#67156: Sporadic query cache related crash in pthread_rwlock_init()](http://bugs.mysql.com/bug.php?id=67156)
+* [Bug#67156: Sporadic query cache related crash in `pthread_rwlock_init()`](http://bugs.mysql.com/bug.php?id=67156)
 
-    Reinitializing the query cache could lead to a crash inside pthread_rwlock_init() on Mac OS X.
+    Reinitializing the query cache could lead to a crash inside `pthread_rwlock_init()` on Mac OS X.
 
-* [Bug#67433: Using SET GLOBAL SQL_LOG_BIN should not be allowed](http://bugs.mysql.com/bug.php?id=67433)
+* [Bug#67433: Using `SET GLOBAL SQL_LOG_BIN` should not be allowed](http://bugs.mysql.com/bug.php?id=67433)
 
-    Earlier in MySQL 5.5 development cycle, the SQL_LOG_BIN variable was made to be both global and session-scoped, instead of only session as it was in previous releases. The problem is that usage of SQL_LOG_BIN at the global scope can be quite dangerous, potentially leading to data loss with binary logging being disabled for new (and unrelated) sessions.
+    Earlier in MySQL 5.5 development cycle, the `SQL_LOG_BIN` variable was made to be both global and session-scoped, instead of only session as it was in previous releases. The problem is that usage of `SQL_LOG_BIN` at the global scope can be quite dangerous, potentially leading to data loss with binary logging being disabled for new (and unrelated) sessions.
 
-    This changes makes SQL_LOG_BIN once again a session-only variable, generating an error if it is used with SET GLOBAL.
+    This changes makes `SQL_LOG_BIN` once again a session-only variable, generating an error if it is used with `SET GLOBAL`.
 
-* [Bug#67476: Innodb_buffer_pool_read_ahead_evicted is inaccurate](http://bugs.mysql.com/bug.php?id=67476)
+* [Bug#67476: `Innodb_buffer_pool_read_ahead_evicted` is inaccurate](http://bugs.mysql.com/bug.php?id=67476)
 
     If a page being read into the buffer pool is made "young" (moved to the head of the LRU), its time of first access was not being properly set. When the page eventually gets evicted, it would be counted as a read-ahead page that was evicted without having been accessed by queries. This lack of access time could also affect linear read-ahead, potentially causing InnoDB to calculate multiple times whether to trigger read-ahead whenever the page was accessed.
 
@@ -38,15 +38,15 @@ See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Lightweight I_S table to hold basic information about each page in the InnoDB buffer pool
 
-    Retrieving page information from the I_S table `INNODB_BUFFER_PAGE` can become computationally expensive in terms of time and and disk storage since the temporary table that is created to materialize the table is populated with all fields, some of which are very large (table name, column, etc.).
+    Retrieving page information from the `information_schema` table `INNODB_BUFFER_PAGE` can become computationally expensive in terms of time and and disk storage since the temporary table that is created to materialize the table is populated with all fields, some of which are very large (table name, column, etc.).
 
-    Since, currently, the main use case of the table is to export a list of space and page numbers from the buffer pool, this change introduces a new I_S table, named `INNODB_BUFFER_PAGE_BASIC`, that only holds these particular fields for each index page in the buffer pool.
+    Since, currently, the main use case of the table is to export a list of space and page numbers from the buffer pool, this change introduces a new `information_schema` table, named `INNODB_BUFFER_PAGE_BASIC`, that only holds these particular fields for each index page in the buffer pool.
 
-* Increase time resolution of expire_logs_days
+* Increase time resolution of `expire_logs_days`
 
-    In some scenarios, it is necessary to purge the binary logs more frequently than once a day. In these cases, @@expire_logs_days cannot be used for automatic binary log file removal because of its whole-day resolution.
+    In some scenarios, it is necessary to purge the binary logs more frequently than once a day. In these cases, `expire_logs_days` cannot be used for automatic binary log file removal because of its whole-day resolution.
 
-    In order to allow for more fine-grained control over the automatic removal period, the type of the @@expire_logs_days variable is changed to decimal where the fractional part represents the fraction of one day. For example, 12 hours can be expressed as 0.5 day.
+    In order to allow for more fine-grained control over the automatic removal period, the type of the `expire_logs_days` variable is changed to decimal where the fractional part represents the fraction of one day. For example, 12 hours can be expressed as 0.5 day.
 
 * Thread state is "query end" while blocked writing to binary log
 
@@ -58,7 +58,7 @@ See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
     Introduced new counters for InnoDB b-tree page operations such as page split, merge and reorganization.
 
-* A non-blocking mode for ALTER TABLE
+* A non-blocking mode for `ALTER TABLE`
 
     While an `ALTER TABLE` is executing, writes to the table whose definition is being changed are blocked until the operation completes or a lock wait timeout occurs.
 
@@ -74,7 +74,7 @@ See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 * Expose the level of each B-tree page in the buffer pool
 
-    Although the `INNODB_BUFFER_PAGE` table shows the number of records within a page, it is not clear whether these records are row data or internal b-tree pointers. For this reason, a new `LEVEL` column is introduced which shows the level of a page in the B-tree.
+    Although the `INNODB_BUFFER_PAGE` table shows the number of records within a page, it is not clear whether these records are row data or internal B-tree pointers. For this reason, a new `LEVEL` column is introduced which shows the level of a page in the B-tree.
 
     Additionally, the direction of insertion encoded in InnoDB data pages is now available in the `DIRECTION` column, and the number of consecutive inserts in that direction is available in the `N_DIRECTION` column. These columns are useful to determine whether records are being inserted in an ascending or descending sequence.
 
@@ -100,7 +100,7 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
     Connection IDs (thread IDs) above 2^32 were not being properly written to the general query log. The method used to write commands to the log (e.g. `MYSQL_QUERY_LOG::write`) uses a 32-bits wide integer to store the connection ID value, which is actually a 64-bits wide integer value, thus causing the higher bits of the value to be discarded.
 
-* [Bug#65830: utf8_general_cs is not available](http://bugs.mysql.com/bug.php?id=65830)
+* [Bug#65830: `utf8_general_cs` is not available](http://bugs.mysql.com/bug.php?id=65830)
 
     The problem is that although the `utf8_general_cs` collation is enabled in CMake, the config option (`HAVE_UTF8_GENERAL_CS`) is not being copied over to the configuration header (e.g. config.h) because it lacks a stub in config.h.cmake for CMake to replace with the actual value of the variable.
 
