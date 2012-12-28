@@ -256,15 +256,15 @@ Status variables that provide information about the InnoDB storage engine.
 
 * <a name="Innodb_page_merges"></a><tt>Innodb_page_merges</tt>
 
-    Number of page merge operations. Also represents the number of pages merged.
+    Number of page merge (attempt) operations.
 
 * <a name="Innodb_page_reorganizes"></a><tt>Innodb_page_reorganizes</tt>
 
-    Number of page reorganization operations. Also represents the number of pages reorganized.
+    Number of page reorganization operations.
 
 * <a name="Innodb_page_splits"></a><tt>Innodb_page_splits</tt>
 
-    Number of page split operations. Also represents the number of pages split.
+    Number of page split operations.
 
 * <a name="Innodbtablespacefilesopen"></a><tt>Innodb_tablespace_files_open</tt>
 
