@@ -61,7 +61,7 @@ InnoDB-related command options and system variables. Boolean system variables ca
 <td> Yes </td>
 <td> Yes </td>
 <td> No </td>
-<td> Global </td>
+<td> Both </td>
 <td> Yes </td>
 </tr>
 <tr>
@@ -323,7 +323,7 @@ Specifies the index page split behavior. Currently, `symmetric` is always requir
 </tr>
 <tr>
 <th> Variable Scope </th>
-<td> Global </td>
+<td> Global, Session </td>
 </tr>
 <tr>
 <th> Dynamic Variable </th>
