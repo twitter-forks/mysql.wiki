@@ -132,7 +132,7 @@ The current server protocol mode, which can be set dynamically.
 </tr>
 <tr>
 <th> Type </th>
-<td> set </td>
+<td> Set </td>
 </tr>
 <tr>
 <th> Default </th>
@@ -181,7 +181,7 @@ Whether the server permits non-superusers to execute statements.
 </tr>
 <tr>
 <th> Type </th>
-<td> numeric </td>
+<td> Numeric </td>
 </tr>
 <tr>
 <th> Default </th>

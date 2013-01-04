@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)](#5.5.28.t9)
 * [Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)](#5.5.28.t8)
 * [Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)](#5.5.24.t7)
 * [Changes in Twitter MySQL 5.5.23.t6.1 (20 June 2012)](#5.5.23.t6.1)
@@ -9,6 +10,72 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.28.t9"></a>Changes in Twitter MySQL 5.5.28.t9 (5.5.28.t9)
+
+### Bugs Fixed
+
+* [Bug#67718: InnoDB drastically under-fills pages in certain conditions](http://bugs.mysql.com/bug.php?id=67718)
+
+    InnoDB's B+ tree page split algorithm that attempts to optimize for sequential inserts might end up causing poor space utilization depending on the distribution pattern of index key values throughout the index.
+
+    For example, if an insert that causes a page to be split is inserting a key value that is an immediate successor or predecessor to the last inserted key value in the same page, the insertion point is used as the split point irrespective of the actual distribution of values in the page.
+
+    The solution is to use the standard B+ tree split algorithm while still preserving some form of optimization for sequential inserts. When a page needs to be split, the median key value in a page is used as the split point so that the data is distributed in a symmetric fashion.
+
+    A new variable named `innodb_index_page_split_mode` is introduced to provide a way to control the page split behavior. The variable accepts a set of permitted values: `symmetric`, `lower` and `upper`. Using `symmetric` alone, pages are always split roughly in the middle. When `symmetric,lower` or `symmetric,upper` are set, sequential inserts into the left-most or right-most page in the tree will cause the insertion point to be used as a reference for the split point.
+
+* [Bug#67963: InnoDB wastes 62 out of every 16384 pages](http://bugs.mysql.com/bug.php?id=67963)
+
+    The problem is that once the segments of a tablespace are bigger than 32 pages, fragment pages are no longer allocated for use, yet they are still reserved whenever a new fragment extent is allocated. This is a direct consequence of mainly two facts: whenever a new descriptor page is needed (every 16384 pages), the extent that contains the descriptor page cannot be assigned to a segment and is instead used as a fragment extent; and a segment can only allocate up to 32 fragment pages since the array used to track fragment pages belonging to a segment is limited to 32 entries per segment.
+
+    The solution is to allow for fragment extents to be leased to segments whenever there are free fragment extents available. A fragment extent is considered available if the only used pages in the extent are the extent descriptor and ibuf bitmap pages. A new extent state is used to tag leased extents and to ensure that they are returned to the space free fragment list once no longer being used by a segment.
+
+* [Bug#68023: InnoDB reserves an excessive amount of disk space for write operations](http://bugs.mysql.com/bug.php?id=68023)
+
+    When performing operations that are expected to expand a table (for example, allocate new pages due to a page split), InnoDB currently preallocates and reserves up to 1% of the total size of the tablespace as a measure to ensure that enough free extents (that is, disk space) are available for the operation and to ensure that if running out of disk space, these operations are preemptively failed as to reserve any remaining free space to operations that end up freeing space (that is, delete data).
+
+    The percentage is reasonable for tables smaller than a few gigabytes, but not for tables sized at tens of gigabytes or more, at which point the percentage won't correctly estimate the free space needed to perform operations and may cause an excessive amount of free extents to be preallocated.
+
+    This change introduces two new system variables to enable/disable free extents reservation and to control the amount of free extents that are reserved for such operations. The variable `innodb_reserve_free_extents` can be used to enable or disable free extents reservation and `innodb_free_extents_reservation_factor` can be used to control what percentage of a space size is reserved for operations that may cause more space to be used.
+
+### Functionality Added or Changed
+
+* Log checkpoint triggered flushes might be synchronous and asynchronous.
+
+    To better reflect the synchronization status of such flushes, this change add a new status variable named `innodb_buffer_pool_flush_async_page` as a separate counter for asynchronous flushes.
+
+* Exported insert buffer statistics
+
+    This change introduces a set of new status variables for insert buffering operations. See [Status Variables](wiki/InnoDB-Status-Variables#Innodb_ibuf_discarded_delete_marks) for details.
+
+* Expose purge age information
+
+    This introduces new status variables that expose the purge age in transactions and undo log: [Innodb_purge_trx_no](wiki/InnoDB-Status-Variables#Innodb_purge_trx_no), [Innodb_purge_undo_no](wiki/InnoDB-Status-Variables#Innodb_purge_undo_no) and [Innodb_trx_max_id](wiki/InnoDB-Status-Variables#Innodb_trx_max_id).
+
+* Add counters for successful page merges and page discards
+
+    Currently `Innodb_page_merges` counts only merge attempts but there is no metric for successful merges. This change introduces a new status variable named `Innodb_page_merges_succeeded` which indicates the number of successful page merge operations (that is, the number of pages successfully merged into another page).
+
+    Additionally, this change also introduces a new status variable named `Innodb_page_discards` which represents the number of pages that have become empty and were thus discarded.
+
+* Support for floating-point system variables using the plugin interface.
+
+    Augment the server plugin interface to allow plugins to define and expose floating-point system variables of type double. The convenience macros `MYSQL_SYSVAR_DOUBLE` and `MYSQL_THDVAR_DOUBLE` are introduced and can be used by plugins to declare system variables of type double.
+
+* The fractional part of the def, min and max values of system variables is ignored.
+
+    Since the command-line option parsing interface (my_getopt) uses fields of type unsigned long long (ull) to store these values, the double values were being stored in a lossy way that discards the fractional part.
+
+    This change allows the default, minimum and maximum values of system variables of type double to have a meaningful fractional part by to storing the raw representation of a double value in the raw bits of an unsigned long long field in a way that the binary representation remains the same. Hence, the actual value can be passed back and forth between the types.
+
+* Change the type of the system variables innodb_segment_fill_factor and innodb_index_fill_factor to double.
+
+    These variables are used to represent percentages but could not be set to percentages with fractional parts. Furthermore, their initial default values were fractional percentages, but had to be changed because the interface did not support them. Now these system variables are made of type double and their default values are restored to their original form.
+
+* Fixed some some test failures.
+
+    Suppressed unsafe statement warnings generated by the rpl_filter_tables_not_exist test case. Increased timeout of the innodb_mysql test case. Fixed spurious failures of the rpl_start_stop_slave test case.
 
 ## <a name="5.5.28.t8"></a>Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)
 
