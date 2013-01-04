@@ -25,11 +25,11 @@ Status variables that provide information about the Twitter MySQL server operati
 
 * <a name="Maxstatementtimeexceeded"></a><tt>Max_statement_time_exceeded</tt>
 
-    Number of statements that exceeded the maximum execution time.
+    Number of statements that exceeded the maximum execution time.<br><br/>
 
 * <a name="Maxstatementtimeset"></a><tt>Max_statement_time_set</tt>
 
-    Number of statements that were time-limited.
+    Number of statements that were time-limited.<br><br/>
 
 * <a name="Maxstatementtimesetfailed"></a><tt>Max_statement_time_set_failed</tt>
 
