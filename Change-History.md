@@ -37,23 +37,23 @@
 
     The percentage is reasonable for tables smaller than a few gigabytes, but not for tables sized at tens of gigabytes or more, at which point the percentage won't correctly estimate the free space needed to perform operations and may cause an excessive amount of free extents to be preallocated.
 
-    This change introduces two new system variables to enable/disable free extents reservation and to control the amount of free extents that are reserved for such operations. The variable `innodb_reserve_free_extents` can be used to enable or disable free extents reservation and `innodb_free_extents_reservation_factor` can be used to control what percentage of a space size is reserved for operations that may cause more space to be used.
+    This change introduces two new system variables to enable/disable free extents reservation and to control the amount of free extents that is reserved for such operations. The variable `innodb_reserve_free_extents` can be used to enable or disable free extents reservation and `innodb_free_extents_reservation_factor` can be used to control what percentage of a space size is reserved for operations that may cause more space to be used.
 
 ### Functionality Added or Changed
 
 * Log checkpoint triggered flushes might be synchronous and asynchronous.
 
-    To better reflect the synchronization status of such flushes, this change add a new status variable named `innodb_buffer_pool_flush_async_page` as a separate counter for asynchronous flushes.<br><br/>
+    To better reflect the synchronization status of such flushes, this change adds a new status variable named `innodb_buffer_pool_flush_async_page` as a separate counter for asynchronous flushes.<br><br/>
 
-* Exported insert buffer statistics
+* Export insert buffer statistics.
 
-    This change introduces a set of new status variables for insert buffering operations. See [Status Variables](InnoDB-Status-Variables#wiki-Innodb_ibuf_discarded_delete_marks) for details.<br><br/>
+    This change introduces a set of new status variables for insert buffering operations. See [`ibuf` status variables](InnoDB-Status-Variables#wiki-Innodb_ibuf_discarded_delete_marks) for details.<br><br/>
 
 * Expose purge age information
 
     This introduces new status variables that expose the purge age in transactions and undo log: [`Innodb_purge_trx_no`](InnoDB-Status-Variables#wiki-Innodb_purge_trx_no), [`Innodb_purge_undo_no`](InnoDB-Status-Variables#wiki-Innodb_purge_undo_no) and [`Innodb_trx_max_id`](InnoDB-Status-Variables#wiki-Innodb_trx_max_id).<br><br/>
 
-* Add counters for successful page merges and page discards
+* Add counters for successful page merges and page discards.
 
     Currently `Innodb_page_merges` counts only merge attempts but there is no metric for successful merges. This change introduces a new status variable named `Innodb_page_merges_succeeded` which indicates the number of successful page merge operations (that is, the number of pages successfully merged into another page).
 
@@ -65,13 +65,15 @@
 
 * The fractional part of the def, min and max values of system variables is ignored.
 
-    Since the command-line option parsing interface (my_getopt) uses fields of type unsigned long long (ull) to store these values, the double values were being stored in a lossy way that discards the fractional part.
+    Since the command-line option parsing interface (my_getopt) uses fields of type `unsigned long long` to store these values, the double values were being stored in a lossy way that discards the fractional part.
 
-    This change allows the default, minimum and maximum values of system variables of type double to have a meaningful fractional part by to storing the raw representation of a double value in the raw bits of an unsigned long long field in a way that the binary representation remains the same. Hence, the actual value can be passed back and forth between the types.<br><br/>
+    This change allows the default, minimum and maximum values of system variables of type double to have a meaningful fractional part by to storing the raw representation of a double value in the raw bits of an `unsigned long long` field in a way that the binary representation remains the same. Hence, the actual value can be passed back and forth between the types.<br><br/>
 
-* Change the type of the system variables innodb_segment_fill_factor and innodb_index_fill_factor to double.
+* Change the type of the system variables `innodb_segment_fill_factor` and `innodb_index_fill_factor` to double.
 
-    These variables are used to represent percentages but could not be set to percentages with fractional parts. Furthermore, their initial default values were fractional percentages, but had to be changed because the interface did not support them. Now these system variables are made of type double and their default values are restored to their original form.<br><br/>
+    These variables are used to represent percentages but were defined to be of type integer as their values could not be set to percentages with fractional parts because of the problem described above.
+
+    Furthermore, their initial default values were fractional percentages, but had to be changed because the interface did not support them. Now these system variables are made of type double and their default values are restored to their original form.<br><br/>
 
 * Fixed some some test failures.
 
