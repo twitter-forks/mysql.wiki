@@ -51,7 +51,7 @@
 
 * Expose purge age information
 
-    This introduces new status variables that expose the purge age in transactions and undo log: [Innodb_purge_trx_no](InnoDB-Status-Variables#wiki-Innodb_purge_trx_no), [Innodb_purge_undo_no](InnoDB-Status-Variables#wiki-Innodb_purge_undo_no) and [Innodb_trx_max_id](InnoDB-Status-Variables#wiki-Innodb_trx_max_id).
+    This introduces new status variables that expose the purge age in transactions and undo log: [`Innodb_purge_trx_no`](InnoDB-Status-Variables#wiki-Innodb_purge_trx_no), [`Innodb_purge_undo_no`](InnoDB-Status-Variables#wiki-Innodb_purge_undo_no) and [`Innodb_trx_max_id`](InnoDB-Status-Variables#wiki-Innodb_trx_max_id).
 
 * Add counters for successful page merges and page discards
 
