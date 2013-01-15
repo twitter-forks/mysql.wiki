@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.29.10 (Not yet released)](#5.5.29.t10)
 * [Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)](#5.5.28.t9)
 * [Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)](#5.5.28.t8)
 * [Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)](#5.5.24.t7)
@@ -11,7 +12,11 @@
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
 
-## <a name="5.5.28.t9"></a>Changes in Twitter MySQL 5.5.28.t9 (5.5.28.t9)
+## <a name="5.5.29.t10"></a>Changes in Twitter MySQL 5.5.29.t10 (Not yet released)
+
+See also [Changes in MySQL 5.5.29](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-29.html) for changes in the upstream release.
+
+## <a name="5.5.28.t9"></a>Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)
 
 ### Bugs Fixed
 
@@ -81,7 +86,7 @@
 
 ## <a name="5.5.28.t8"></a>Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)
 
-See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-28.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-28.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -161,7 +166,7 @@ See also [Changes in MySQL 5.5.28](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.24.t7"></a>Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)
 
-See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-24.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-24.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -222,7 +227,7 @@ See also [Changes in MySQL 5.5.24](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.23.t6"></a>Changes in Twitter MySQL 5.5.23.t6 (11 June 2012)
 
-See also [Changes in MySQL 5.5.23](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-23.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.23](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-23.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -268,7 +273,7 @@ See also [Changes in MySQL 5.5.23](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.22.t5"></a>Changes in Twitter MySQL 5.5.22.t5 (24 April 2012)
 
-See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-22.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-22.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -304,7 +309,7 @@ See also [Changes in MySQL 5.5.22](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.21.t4"></a>Changes in Twitter MySQL 5.5.21.t4 (06 March 2012)
 
-See also [Changes in MySQL 5.5.21](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-21.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.21](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-21.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -344,7 +349,7 @@ See also [Changes in MySQL 5.5.21](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.20.t3"></a>Changes in Twitter MySQL 5.5.20.t3 (06 February 2012)
 
-See also [Changes in MySQL 5.5.20](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-20.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.20](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-20.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -381,7 +386,7 @@ Given that the `INNODB_BUFFER_PAGE` table has a few large `VARCHAR` columns, and
 
 ## <a name="5.5.19.t2"></a>Changes in Twitter MySQL 5.5.19.t2 (06 January 2012)
 
-See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-19.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-19.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -421,7 +426,7 @@ See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.19.t1"></a>Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)
 
-See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-19.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-19.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -455,7 +460,7 @@ See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.19"></a>Changes in Twitter MySQL 5.5.19 (16 November 2011)
 
-See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-19.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-19.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
@@ -483,7 +488,7 @@ See also [Changes in MySQL 5.5.19](http://dev.mysql.com/doc/refman/5.5/en/news-5
 
 ## <a name="5.5.18"></a>Changes in Twitter MySQL 5.5.18 (24 October 2011)
 
-See also [Changes in MySQL 5.5.18](http://dev.mysql.com/doc/refman/5.5/en/news-5-5-18.html) for changes in the upstream release.
+See also [Changes in MySQL 5.5.18](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-18.html) for changes in the upstream release.
 
 ### Bugs Fixed
 
