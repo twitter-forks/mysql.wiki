@@ -1,4 +1,4 @@
-* [Changes in Twitter MySQL 5.5.29.10 (Not yet released)](#5.5.29.t10)
+* [Changes in Twitter MySQL 5.5.29.t10 (Not yet released)](#5.5.29.t10)
 * [Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)](#5.5.28.t9)
 * [Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)](#5.5.28.t8)
 * [Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)](#5.5.24.t7)
