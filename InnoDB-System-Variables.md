@@ -342,9 +342,9 @@ Specifies the index page split behavior. Currently, `symmetric` is always requir
 <td>
 <ul>
 <li><tt>symmetric</tt>
-<p>Pages are always split roughly in the middle.<br><br/></li>
+<p>Pages are always split roughly in the middle.</li>
 <li><tt>upper</tt>
-<p>Split point is possibly at or near the insertion point if a pattern of sequential inserts is detected in the right-most page of the index tree.<br><br/></li>
+<p>Split point is possibly at or near the insertion point if a pattern of sequential inserts is detected in the right-most page of the index tree.</li>
 <li><tt>lower</tt>
 <p>Split point is possibly at or near the insertion point if a pattern of sequential inserts is detected in the left-most page of the index tree.</li>
 </ul>
