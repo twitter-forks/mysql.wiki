@@ -1,4 +1,4 @@
-* [Changes in Twitter MySQL 5.5.29.t10 (Not yet released)](#5.5.29.t10)
+* [Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)](#5.5.29.t10)
 * [Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)](#5.5.28.t9)
 * [Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)](#5.5.28.t8)
 * [Changes in Twitter MySQL 5.5.24.t7 (25 July 2012)](#5.5.24.t7)
@@ -12,9 +12,53 @@
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
 
-## <a name="5.5.29.t10"></a>Changes in Twitter MySQL 5.5.29.t10 (Not yet released)
+## <a name="5.5.29.t10"></a>Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)
 
 See also [Changes in MySQL 5.5.29](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-29.html) for changes in the upstream release.
+
+### Bugs Fixed
+
+* [Bug#68051: Killing a query inside InnoDB causes it to eventually crash with an assertion](http://bugs.mysql.com/bug.php?id=68051)
+
+    Killing a query that is inside InnoDB searching for a row causes InnoDB to crash with an assertion failure the next time the same table/cursor instance is used again.
+
+    This is a regression introduced by the fix for Bug#14704286 (66c9023cea344b825349b7888de70b687bac1a4f). The solution is to simply revert the original fix.
+
+* Revert MySQL revision f8a5acc (and any subsequent related changes).
+
+    The fix for Bug#14548159 (Numerous cases of incorrect identifier quoting in replication) introduced a regression that breaks statement-based replication by generating statements with malformed quoting, which will cause a slave to stop since such statements cannot be parsed.
+
+### Functionality Added or Changed
+
+* Expose operations counters per table.
+
+    This change introduces a set of per table statistics counters for handler operations. The counters are incremented for each specific operation on a handler instance and once the handler instance is closed, the counters are accrued in the table definition stored in the definition cache.
+
+    An information schema table named [`TABLE_STATISTICS`](The-TABLE_STATISTICS-table), is introduced to provide the statistics counters for each table in the definition cache. Each counter is displayed in a separate column that, for example, records the number of insert, delete, or update operations, as well as other operations, plus columns for the table and database names.
+
+* Expose I/O operations counters per tablespace.
+
+    This change introduces a set of per tablespace counters for read, write and flush operations. The counters are incremented whenever data is read, written or flushed to an InnoDB space. Additionally, the number of bytes read and written are also counted. These statistics are kept in the tablespace memory cache and, hence, are ephemeral.
+
+    A new information schema table named [`INNODB_SPACE_STATS`](The-INNODB_SPACE_STATS-table) is introduced to expose these statistics counters. Each row of the table represents a space in the tablespace memory cache, and each column represents a counter value.
+
+* Slave should include the table name in its status while processing RBR events.
+
+    When processing a row-based event, the SQL Thread state is updated to reflect what type of event is being processed, but short of dumping the event from the logs, there is currently no way to identify to which table the event is being applied to.
+
+    In order to allow for easier identification of which table an event is being applied to, this change extends the SQL Thread state to also include the fully qualified name of the table associated with an event being applied.
+
+* Expose total per-table space file size as Max_data_length.
+
+    This change repurposes the `Max_data_length` field of `SHOW TABLE STATUS` to expose the actual total size of the tablespace to which an InnoDB table belongs to. Previously, this field was left unused (zeroed) for such tables.
+
+* Print ISO date and PID with mysqld_safe log messages.
+
+    Make mysqld_safe print log messages using a format similar to the one used by mysqld. The header should include a date printed using the ISO format (YYYY-MM-DD hh:mm:ss) and the process ID.
+
+* Report counter for InnoDB stall events.
+
+    This change introduces a new status variable named `Innodb_semaphore_stalls` that exposes the number of detected semaphore stalls (e.g. long semaphore wait) so that it is possible to easily trigger alerts when these events occur.
 
 ## <a name="5.5.28.t9"></a>Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)
 

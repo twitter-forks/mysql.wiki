@@ -23,5 +23,7 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
 7. **Information Schema Tables**
     - [The `INNODB_BUFFER_PAGE` Table](wiki/The-INNODB_BUFFER_PAGE-table)
     - [The `INNODB_BUFFER_PAGE_BASIC` Table](wiki/The-INNODB_BUFFER_PAGE_BASIC-table)
+    - [The `INNODB_SPACE_STATS` Table](wiki/The-INNODB_SPACE_STATS-table)
+    - [The `TABLE_STATISTICS` Table](wiki/The-TABLE_STATISTICS-table)
 8. [Statement Timeout](wiki/Statement-Timeout)
 9. [Change History](wiki/Change-History)

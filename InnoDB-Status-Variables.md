@@ -207,6 +207,11 @@ Status variables that provide information about the InnoDB storage engine.
 <td> Global </td>
 </tr>
 <tr>
+<td> <a href="#Innodb_semaphore_stalls">Innodb_semaphore_stalls</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
 <td> <a href="#Innodb_tablespace_files_open">Innodb_tablespace_files_open</a> </td>
 <td> Numeric </td>
 <td> Global </td>
@@ -387,6 +392,10 @@ Status variables that provide information about the InnoDB storage engine.
 * <a name="Innodb_purge_undo_no"></a><tt>Innodb_purge_undo_no</tt>
 
     The maximum undo log record number for which records have been (or are being) purged.
+
+* <a name="Innodb_semaphore_stalls"></a><tt>Innodb_semaphore_stalls</tt>
+
+    Number of detected semaphore stalls (e.g. long semaphore wait).
 
 * <a name="Innodb_tablespace_files_open"></a><tt>Innodb_tablespace_files_open</tt>
 
