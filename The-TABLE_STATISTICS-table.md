@@ -43,7 +43,7 @@ The `TABLE_STATISTICS` table holds accrued counters of handler operations for ea
 </tr>
 <tr>
 <td>HANDLER_DELETE</td>
-<td>>The number of requests to delete a row in a table.</td>
+<td>The number of requests to delete a row in a table.</td>
 </tr>
 <tr>
 <td>HANDLER_UPDATE</td>
