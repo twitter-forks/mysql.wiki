@@ -261,7 +261,7 @@ See also [Changes in MySQL 5.5.23](http://dev.mysql.com/doc/relnotes/mysql/5.5/e
 
     InnoDB now provides an additional (and more detailed) error message if it cannot convert the error code. Additionally, errors related to a statement being interrupted are no longer printed to the error log.
 
-    Also, the error message format was changed from "Got error when reading table" to "Error when reading table: _error message_ (_error number_)" in order to distinguish the offending error message.
+    Also, the error message format was changed from "Got error when reading table" to "Error when reading table: _error message (error number)_" in order to distinguish the offending error message.
 
 * Use the Google Breakpad crash reporting system
 
