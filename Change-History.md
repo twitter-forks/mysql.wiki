@@ -22,7 +22,7 @@ See also [Changes in MySQL 5.5.29](http://dev.mysql.com/doc/relnotes/mysql/5.5/e
 
     Killing a query that is inside InnoDB searching for a row causes InnoDB to crash with an assertion failure the next time the same table/cursor instance is used again.
 
-    This is a regression introduced by the fix for Bug#14704286 (66c9023cea344b825349b7888de70b687bac1a4f). The solution is to simply revert the original fix.
+    This is a regression introduced by the fix for Bug#14704286 (66c9023). The solution is to simply revert the original fix.
 
 * Revert MySQL revision f8a5acc (and any subsequent related changes).
 
