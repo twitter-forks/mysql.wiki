@@ -34,7 +34,7 @@ See also [Changes in MySQL 5.5.29](http://dev.mysql.com/doc/relnotes/mysql/5.5/e
 
     This change introduces a set of per table statistics counters for handler operations. The counters are incremented for each specific operation on a handler instance and once the handler instance is closed, the counters are accrued in the table definition stored in the definition cache.
 
-    An information schema table named [`TABLE_STATISTICS`](The-TABLE_STATISTICS-table), is introduced to provide the statistics counters for each table in the definition cache. Each counter is displayed in a separate column that, for example, records the number of insert, delete, or update operations, as well as other operations, plus columns for the table and database names.
+    An information schema table named [`TABLE_STATISTICS`](The-TABLE_STATISTICS-table) is introduced to provide the handler statistics counters for each table in the definition cache. Each counter is displayed in a separate column that, for example, records the number of insert, delete, or update operations, as well as other operations, plus columns for the table and database names.
 
 * Expose I/O operations counters per tablespace.
 
