@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)](#5.5.29.t10.1)
 * [Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)](#5.5.29.t10)
 * [Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)](#5.5.28.t9)
 * [Changes in Twitter MySQL 5.5.28.t8 (13 November 2012)](#5.5.28.t8)
@@ -11,6 +12,15 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.29.t10.1"></a>Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)
+
+### Bugs Fixed
+
+* [Bug#67983: Memory leak on filtered slaves]
+(http://bugs.mysql.com/bug.php?id=67983)
+
+    Deferred events container maintenance fix to avoid memory leak on random event objects.
 
 ## <a name="5.5.29.t10"></a>Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)
 
