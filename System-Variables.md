@@ -49,6 +49,14 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Global </td>
 <td> Yes </td>
 </tr>
+<tr>
+<td> <a href="#log_query_error">general_log_query_error</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
 </tbody></table>
 
 ### <a name="maxstatementtime"></a>&#45;-max_statement_time=value
@@ -249,6 +257,54 @@ Whether the server logs non-superusers operations in general query log.
 <ul>
 	<li><b>0</b> Log all users operations in general query log.</li>
 	<li><b>1</b> Log only superusers operations in general query log.</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
+
+### </a><a name="log_query_error"></a>&#45;-general_log_query_error
+
+Whether the server logs query execution status in general query log.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-general_log_query_error </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> general_log_query_error </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, general_log_query_error </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> general_log_query_error </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+<ul>
+	<li><b>0</b> Do not log query errors in general query log.</li>
+	<li><b>1</b> Log query errors in general query log.</li>
 </ul>
 </td>
 </tr>
