@@ -16,7 +16,7 @@
 
 ## <a name="5.5.29.t10.2"></a>Changes in Twitter MySQL 5.5.29.t10.2 (9 April 2013)
 
-### Functionality Added or Changed
+### Functionality Added
 
 * Superuser only filtering in general query log.
 
