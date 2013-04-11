@@ -205,3 +205,51 @@ Whether the server permits non-superusers to execute statements.
 </td>
 </tr>
 </tbody></table>
+
+### </a><a name="log_superonly"></a>&#45;-general-log-super-only
+
+Whether the server logs non-superusers operations in general query log.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-general-log-super-only </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> general_log_super_only </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, general_log_super_only </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> general_log_super_only </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+<ul>
+	<li><b>0</b> Log all users operations in general query log.</li>
+	<li><b>1</b> Log only superusers operations in general query log.</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
