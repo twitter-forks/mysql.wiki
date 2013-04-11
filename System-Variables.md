@@ -206,14 +206,14 @@ Whether the server permits non-superusers to execute statements.
 </tr>
 </tbody></table>
 
-### </a><a name="log_superonly"></a>&#45;-general-log-super-only
+### </a><a name="log_superonly"></a>&#45;-general_log_super_only
 
 Whether the server logs non-superusers operations in general query log.
 
 <table><tbody>
 <tr>
 <th> Command-Line Format </th>
-<td> &#45;-general-log-super-only </td>
+<td> &#45;-general_log_super_only </td>
 </tr>
 <tr>
 <th> Option-File Format </th>
