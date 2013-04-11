@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.29.t10.2 (9 April 2013)](#5.5.29.t10.2)
 * [Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)](#5.5.29.t10.1)
 * [Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)](#5.5.29.t10)
 * [Changes in Twitter MySQL 5.5.28.t9 (04 January 2013)](#5.5.28.t9)
@@ -12,6 +13,18 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.29.t10.2"></a>Changes in Twitter MySQL 5.5.29.t10.2 (9 April 2013)
+
+### Functionality Added or Changed
+
+* Superuser only filtering in general query log.
+
+  This change adds new system variable opt_general_log_super_only to support super user filtering in general query log. The new system variable can be set independent of opt_general_log.
+
+* Log query error code and message in general query log.
+
+  This change adds new system variable opt_general_log_query_error to enable query status logging in general query log. The new system variable can be set independent of opt_general_log.
 
 ## <a name="5.5.29.t10.1"></a>Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)
 
