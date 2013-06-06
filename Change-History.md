@@ -33,7 +33,7 @@
 
 * Information schema space statistics table extension.
 
-  This change adds EXTEND_REQS and EXTEND_BYTES to INNODB_SPACE_STATS table.
+  This change adds InnoDB tablespace file extension stats, EXTEND_REQS and EXTEND_BYTES, to INNODB_SPACE_STATS table.
 
 * Export InnoDB thread concurrency queue info.
 
