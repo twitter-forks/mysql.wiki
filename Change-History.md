@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.31.t11 (7 June 2013)](#5.5.31.t11)
 * [Changes in Twitter MySQL 5.5.29.t10.2 (9 April 2013)](#5.5.29.t10.2)
 * [Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)](#5.5.29.t10.1)
 * [Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)](#5.5.29.t10)
@@ -13,6 +14,38 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.31.t11"></a>Changes in Twitter MySQL 5.5.31.t11 (7 June 2013)
+
+### Functionality Added
+
+* Twitter audit logging.
+
+  This change adds new system variable --twitter_audit_logging to support Twitter DBA audit logging. A new system privilege IGNORE LOGGING can be used to exempt a granted user from activity logging in the error log.
+
+* A non-blocking NO_WAIT mode for lock table.
+
+  This change adds NO_WAIT clause to lock table syntax. Conflicting table metadata lock requests on a table locked in the non-blocking NO_WAIT mode will be aborted immediately.
+
+* IF EXISTS clause for drop user.
+
+  This change adds IF EXISTS clause to drop user syntax. With IF EXISTS clause, drop user command will log a warning instead of raising error, if the user does not exist.
+
+* Information schema space statistics table extension.
+
+  This change adds EXTEND_REQS and EXTEND_BYTES to INNODB_SPACE_STATS table.
+
+* Export InnoDB thread concurrency queue info.
+
+  This change adds two new status variables Innodb_thread_concurrency_active and Innodb_thread_concurrency_waiting. They expose InnoDB thread concurrency FIFO queue status.
+
+### Bugs Fixed
+
+* [Bug#68869: InnoDB's thread concurrency tickets might be released after a row is read]
+(http://bugs.mysql.com/bug.php?id=68869)
+
+* [Bug#68876: Disabling innodb_thread_concurrency might cause queries to hang]
+(http://bugs.mysql.com/bug.php?id=68876)
 
 ## <a name="5.5.29.t10.2"></a>Changes in Twitter MySQL 5.5.29.t10.2 (9 April 2013)
 
