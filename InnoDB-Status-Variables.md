@@ -231,6 +231,11 @@ Status variables that provide information about the InnoDB storage engine.
 <td> Numeric </td>
 <td> Global </td>
 </tr>
+<tr>
+<td> <a href="#Innodb_thread_concurrency_active">Innodb_thread_concurrency_active</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
 </tbody></table>
 
 * <a name="Innodb_buffer_pool_LRU_search_scanned"></a> <tt>Innodb_buffer_pool_LRU_search_scanned</tt>
