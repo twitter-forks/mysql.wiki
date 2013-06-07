@@ -1,11 +1,11 @@
     LOCK TABLES
-        tbl_name [[AS] alias] [lock_type]
-        [, tbl_name [[AS] alias] lock_type] ...
+        tbl_name (AS alias) [lock_type]
+        (, tbl_name (AS alias) lock_type) ...
 
     lock_type:
-        READ [LOCAL]
-        | [LOW_PRIORITY] WRITE
-        | [[<a href="#no_wait">NO_WAIT</a]]
+        READ (LOCAL)
+      | (LOW_PRIORITY) WRITE
+      | [[<a href="#no_wait">NO_WAIT</a]]
 
 ### <a name="no_wait"></a> `NO_WAIT`
 
