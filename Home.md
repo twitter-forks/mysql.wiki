@@ -10,6 +10,7 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
     - [UTC Extract](wiki/UTC-Extract)
 3. **Data Definition Statements**
     - [Table Options](wiki/Table-Options)
+    - [Lock Table Mode](wiki/Lock-Table-NO_WAIT)
 4. **InnoDB**
     - [Startup Options](wiki/InnoDB-Startup-Options)
     - [System Variables](wiki/InnoDB-System-Variables)
