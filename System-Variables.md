@@ -208,7 +208,7 @@ Whether the server permits non-superusers to execute statements.
 
 ### </a><a name="twitter_auditlog"></a>&#45;-twitter_audit_logging
 
-Twitter DBA audit logging
+Twitter DBA audit logging.
 
 <table><tbody>
 <tr>
