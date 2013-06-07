@@ -42,15 +42,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Yes </td>
 </tr>
 <tr>
-<td> <a href="#log_superonly">general_log_super_only</a> </td>
-<td> Yes </td>
-<td> Yes </td>
-<td> Yes </td>
-<td> Global </td>
-<td> Yes </td>
-</tr>
-<tr>
-<td> <a href="#log_query_error">general_log_query_error</a> </td>
+<td> <a href="#twitter_auditlog">twitter_audit_logging</a> </td>
 <td> Yes </td>
 <td> Yes </td>
 <td> Yes </td>
