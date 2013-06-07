@@ -26,5 +26,5 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
     - [The `INNODB_SPACE_STATS` Table](wiki/The-INNODB_SPACE_STATS-table)
     - [The `TABLE_STATISTICS` Table](wiki/The-TABLE_STATISTICS-table)
 8. [Statement Timeout](wiki/Statement-Timeout)
-9. [Twitter Audit Logging](wiki/Twitter-audit-log)
+9. [Twitter Audit Logging](wiki/Twitter-Audit-Logging)
 10. [Change History](wiki/Change-History)
