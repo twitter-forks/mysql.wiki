@@ -236,6 +236,11 @@ Status variables that provide information about the InnoDB storage engine.
 <td> Numeric </td>
 <td> Global </td>
 </tr>
+<tr>
+<td> <a href="#Innodb_thread_concurrency_waiting">Innodb_thread_concurrency_waiting</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
 </tbody></table>
 
 * <a name="Innodb_buffer_pool_LRU_search_scanned"></a> <tt>Innodb_buffer_pool_LRU_search_scanned</tt>
@@ -417,3 +422,11 @@ Status variables that provide information about the InnoDB storage engine.
 * <a name="Innodb_trx_max_id"></a><tt>Innodb_trx_max_id</tt>
 
     The smallest number not yet assigned as a transaction ID.
+
+* <a name="Innodb_thread_concurrency_active"></a><tt>Innodb_thread_concurrency_active</tt>
+
+    The number of active threads in InnoDB thread concurrency FIFO queue.
+
+* <a name="Innodb_thread_concurrency_wating"></a><tt>Innodb_thread_concurrency_waiting</tt>
+
+    The number of waiting threads in InnoDB thread concurrency FIFO queue.
