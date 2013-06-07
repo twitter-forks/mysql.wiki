@@ -35,4 +35,12 @@ InnoDB spaces are represented in this table if they have been opened since the s
 <td>FLUSH_REQS</td>
 <td>The number of requests to flush tablespace data to the storage layer.</td>
 </tr>
+<tr>
+<td>EXTEND_REQS</td>
+<td>The number of requests to extend tablespace file.</td>
+</tr>
+<tr>
+<td>EXTEND_BYTES</td>
+<td>The number of bytes that a tablespace file had been extended.</td>
+</tr>
 </tbody></table>
