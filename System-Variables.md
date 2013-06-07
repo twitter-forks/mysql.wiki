@@ -206,26 +206,26 @@ Whether the server permits non-superusers to execute statements.
 </tr>
 </tbody></table>
 
-### </a><a name="log_superonly"></a>&#45;-general_log_super_only
+### </a><a name="twitter_auditlog"></a>&#45;-twitter_audit_logging
 
-Whether the server logs non-superusers operations in general query log.
+Twitter DBA audit logging
 
 <table><tbody>
 <tr>
 <th> Command-Line Format </th>
-<td> &#45;-general_log_super_only </td>
+<td> &#45;-twitter_audit_logging </td>
 </tr>
 <tr>
 <th> Option-File Format </th>
-<td> general_log_super_only </td>
+<td> twitter_audit_logging </td>
 </tr>
 <tr>
 <th> Option Sets Variable </th>
-<td> Yes, general_log_super_only </td>
+<td> Yes, twitter_audit_logging </td>
 </tr>
 <tr>
 <th> Variable Name </th>
-<td> general_log_super_only </td>
+<td> twitter_audit_logging </td>
 </tr>
 <tr>
 <th> Variable Scope </th>
@@ -247,56 +247,9 @@ Whether the server logs non-superusers operations in general query log.
 <th> Valid Values </th>
 <td>
 <ul>
-	<li><b>0</b> Log all users operations in general query log.</li>
-	<li><b>1</b> Log only superusers operations in general query log.</li>
-</ul>
-</td>
-</tr>
-</tbody></table>
-
-### </a><a name="log_query_error"></a>&#45;-general_log_query_error
-
-Whether the server logs query execution status in general query log.
-
-<table><tbody>
-<tr>
-<th> Command-Line Format </th>
-<td> &#45;-general_log_query_error </td>
-</tr>
-<tr>
-<th> Option-File Format </th>
-<td> general_log_query_error </td>
-</tr>
-<tr>
-<th> Option Sets Variable </th>
-<td> Yes, general_log_query_error </td>
-</tr>
-<tr>
-<th> Variable Name </th>
-<td> general_log_query_error </td>
-</tr>
-<tr>
-<th> Variable Scope </th>
-<td> Global </td>
-</tr>
-<tr>
-<th> Dynamic Variable </th>
-<td> Yes </td>
-</tr>
-<tr>
-<th> Type </th>
-<td> Numeric </td>
-</tr>
-<tr>
-<th> Default </th>
-<td> 0 </td>
-</tr>
-<tr>
-<th> Valid Values </th>
-<td>
-<ul>
-	<li><b>0</b> Do not log query errors in general query log.</li>
-	<li><b>1</b> Log query errors in general query log.</li>
+	<li><b>0</b> Do not log users operations in Twitter DBA audit log.</li>
+	<li><b>1</b> Log non-exempt users operations in error log.</li>
+	<li><b>1</b> Log non-exempt users operations incl. SELECT and SHOW commands in error log.</li>
 </ul>
 </td>
 </tr>
