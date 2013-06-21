@@ -207,6 +207,16 @@ Status variables that provide information about the InnoDB storage engine.
 <td> Global </td>
 </tr>
 <tr>
+<td> <a href="#Innodb_rows_search_btree_index">Innodb_rows_search_btree_index</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
+<td> <a href="#Innodb_rows_search_hash_index">Innodb_rows_search_hash_index</a> </td>
+<td> Numeric </td>
+<td> Global </td>
+</tr>
+<tr>
 <td> <a href="#Innodb_semaphore_stalls">Innodb_semaphore_stalls</a> </td>
 <td> Numeric </td>
 <td> Global </td>
@@ -402,6 +412,14 @@ Status variables that provide information about the InnoDB storage engine.
 * <a name="Innodb_purge_undo_no"></a><tt>Innodb_purge_undo_no</tt>
 
     The maximum undo log record number for which records have been (or are being) purged.
+
+* <a name="Innodb_rows_search_btree_index"></a><tt>Innodb_rows_search_btree_index</tt>
+
+    Number of B+-tree index key searches.
+
+* <a name="Innodb_rows_search_hash_index"></a><tt>Innodb_rows_search_hash_index</tt>
+
+    Number of adaptive hash index key searches.
 
 * <a name="Innodb_semaphore_stalls"></a><tt>Innodb_semaphore_stalls</tt>
 
