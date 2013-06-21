@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.31.t11.1 (21 June 2013)](#5.5.31.t11.1)
 * [Changes in Twitter MySQL 5.5.31.t11 (7 June 2013)](#5.5.31.t11)
 * [Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)](#5.5.29.t10.1)
 * [Changes in Twitter MySQL 5.5.29.t10 (04 February 2013)](#5.5.29.t10)
@@ -13,6 +14,20 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.31.t11.1"></a>Changes in Twitter MySQL 5.5.31.t11.1 (21 June 2013)
+
+### Functionality Added
+
+* Export InnoDB row searches statistics.
+
+  This change adds two new status variables Innodb_rows_search_btree_index and Innodb_rows_search_hash_index. They expose InnoDB global stats of B+-tree row searches and adaptive hash index searches.
+
+### Bugs Fixed
+
+* Optimizer partition map should include timestamp-based partition endpoint.
+
+  On table partitioned on timestamp using UTC_EXTRACT(YMD) function, query optimizer's used partition map didn't include the partition endpoint for predicate such as "(rows_created_at > '2013-07-01 13:55:00')". Miss the time partition endpoint would cause wrong query result. This fix corrects UTC_EXTRACT end point implementation.
 
 ## <a name="5.5.31.t11"></a>Changes in Twitter MySQL 5.5.31.t11 (7 June 2013)
 
