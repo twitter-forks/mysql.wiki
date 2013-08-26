@@ -317,6 +317,7 @@ Twitter DBA audit logging.
 </ul>
 </td>
 </tr>
+</tbody></table>
 
 ### </a><a name="twitter_query_stats"></a>&#45;-twitter_query_stats
 
