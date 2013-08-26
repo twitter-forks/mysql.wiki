@@ -21,6 +21,15 @@ Status variables that provide information about the Twitter MySQL server operati
 <td> Numeric </td>
 <td> Session, Global </td>
 </tr>
+<tr>
+<td> <a href="#rows_sent">Rows_sent</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
+<td> <a href="#rows_examined">Rows_examined</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
 </tbody></table>
 
 * <a name="Maxstatementtimeexceeded"></a><tt>Max_statement_time_exceeded</tt>
@@ -34,3 +43,11 @@ Status variables that provide information about the Twitter MySQL server operati
 * <a name="Maxstatementtimesetfailed"></a><tt>Max_statement_time_set_failed</tt>
 
     Number of failed attempts to set the maximum execution time.
+
+* <a name="rows_sent"></a><tt>Rows_sent</tt>
+
+    Number of rows sent back to clients.
+
+* <a name="rows_examined"></a><tt>Rows_examined</tt>
+
+    Number of rows examined by MySQL before sent back to clients.
