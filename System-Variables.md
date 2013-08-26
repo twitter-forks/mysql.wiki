@@ -214,14 +214,14 @@ Whether the server permits non-superusers to execute statements.
 </tr>
 </tbody></table>
 
-### </a><a name="superuser_connections"></a>&#45;-superuser-connections
+### </a><a name="superuser_connections"></a>&#45;-superuser_connections
 
 Configurable number of reserved connections for superusers.
 
 <table><tbody>
 <tr>
 <th> Command-Line Format </th>
-<td> &#45;-superuser-connections </td>
+<td> &#45;-superuser_connections </td>
 </tr>
 <tr>
 <th> Option-File Format </th>
