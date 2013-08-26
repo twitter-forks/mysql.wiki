@@ -42,7 +42,7 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Yes </td>
 </tr>
 <tr>
-<td> <a href="#superuser_connections">super_only</a> </td>
+<td> <a href="#superuser_connections">superuser_connections</a> </td>
 <td> Yes </td>
 <td> Yes </td>
 <td> Yes </td>
