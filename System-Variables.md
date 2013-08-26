@@ -42,6 +42,14 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Yes </td>
 </tr>
 <tr>
+<td> <a href="#superuser_connections">super_only</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+<tr>
 <td> <a href="#twitter_auditlog">twitter_audit_logging</a> </td>
 <td> Yes </td>
 <td> Yes </td>
@@ -206,6 +214,54 @@ Whether the server permits non-superusers to execute statements.
 </tr>
 </tbody></table>
 
+### </a><a name="superuser_connections"></a>&#45;-superuser-connections
+
+Configurable number of reserved connections for superusers.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-superuser-connections </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> superuser_connections </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, superuser_connections </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> superuser_connections </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 1 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+<ul>
+	<li><b>1</b> The minimal number of reserved connections.</li>
+	<li><b>10</b> The maximum number of reserved connections.</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
+
 ### </a><a name="twitter_auditlog"></a>&#45;-twitter_audit_logging
 
 Twitter DBA audit logging.
@@ -249,7 +305,7 @@ Twitter DBA audit logging.
 <ul>
 	<li><b>0</b> Do not log users operations in Twitter DBA audit log.</li>
 	<li><b>1</b> Log non-exempt users operations in error log.</li>
-	<li><b>1</b> Log non-exempt users operations incl. SELECT and SHOW commands in error log.</li>
+	<li><b>2</b> Log non-exempt users operations incl. SELECT and SHOW commands in error log.</li>
 </ul>
 </td>
 </tr>
