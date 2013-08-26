@@ -22,7 +22,7 @@
 
 * Twitter Query Type Statistics
 
-This change adds new system variable --twitter_query_stats to support Twitter query type statistics.
+This change adds new system variable --twitter_query_stats to support Twitter query type statistics. This feature collects runtime statistics at query level, and it allows DBA to have better understanding of applications workload.
 
 * Configurable reserved superuser connections.
 
