@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.33.t12 (26 August 2013)](#5.5.33.t12)
 * [Changes in Twitter MySQL 5.5.31.t11.1 (21 June 2013)](#5.5.31.t11.1)
 * [Changes in Twitter MySQL 5.5.31.t11 (7 June 2013)](#5.5.31.t11)
 * [Changes in Twitter MySQL 5.5.29.t10.1 (12 March 2013)](#5.5.29.t10.1)
@@ -14,6 +15,26 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.33.t12"></a>Changes in Twitter MySQL 5.5.33.t12 (26 August 2013)
+
+### Functionality Added
+
+* Twitter Query Type Statistics
+
+This change adds new system variable --twitter_query_stats to support Twitter query type statistics.
+
+* Configurable reserved superuser connections.
+
+This change adds a global variable --superuser_connections to support configurable number of reserved connections for superusers.
+
+* Expose global rows_sent and rows_examined statistics.
+
+This change adds two global status variables rows_sent and rows_examined. They expose the total number of table rows that have been sent to clients or examined by MySQL.
+
+* Improve InnoDB deadlock report.
+
+This change adds plugin API to allow InnoDB to print more information about deadlock transactions.
 
 ## <a name="5.5.31.t11.1"></a>Changes in Twitter MySQL 5.5.31.t11.1 (21 June 2013)
 
