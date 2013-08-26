@@ -57,6 +57,14 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Global </td>
 <td> Yes </td>
 </tr>
+tr>
+<td> <a href="#twitter_query_stats">twitter_query_stats</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
 </tbody></table>
 
 ### <a name="maxstatementtime"></a>&#45;-max_statement_time=value
@@ -306,6 +314,54 @@ Twitter DBA audit logging.
 	<li><b>0</b> Do not log users operations in Twitter DBA audit log.</li>
 	<li><b>1</b> Log non-exempt users operations in error log.</li>
 	<li><b>2</b> Log non-exempt users operations incl. SELECT and SHOW commands in error log.</li>
+</ul>
+</td>
+</tr>
+
+### </a><a name="twitter_query_stats"></a>&#45;-twitter_query_stats
+
+Twitter Query Type Statistics.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-twitter_query_stats </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> twitter_query_stats </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, twitter_query_stats </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> twitter_query_stats </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+<ul>
+	<li><b>0</b> Do not track any query type stats.</li>
+	<li><b>1</b> Track execution stats per query type.</li>
+	<li><b>2</b> Track execution stats per query type and client ID.</li>
 </ul>
 </td>
 </tr>
