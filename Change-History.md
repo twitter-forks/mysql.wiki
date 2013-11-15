@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.34.t13 (15 November 2013)](#5.5.34.t13)
 * [Changes in Twitter MySQL 5.5.33.t12 (26 August 2013)](#5.5.33.t12)
 * [Changes in Twitter MySQL 5.5.31.t11.1 (21 June 2013)](#5.5.31.t11.1)
 * [Changes in Twitter MySQL 5.5.31.t11 (7 June 2013)](#5.5.31.t11)
@@ -15,6 +16,30 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.34.t13"></a>Changes in Twitter MySQL 5.5.34.t13 (15 November 2013)
+
+Beginning with Twitter MySQL 5.5.34.t13, we no longer support embedded MySQL server library. 
+
+### Functionality Added
+
+* Crash Resistant Replication Slaves
+
+This change ports Percona's crash resistant replication functionality. It makes replication relay log position transactional with respect to replication slave relay log application. The transactional relay info will overwrite relay-log.info at crash recovery time and therefore increase MySQL 5.5 replication reliability. Due to implementation, the change adds a limitation (480 characters) on the length of binary or relay log file names.
+
+* IPv6 SQL Functions
+
+This change backports from MySQL 5.6 the following SQL functions INET6_ATON, INET6_NTOA, IS_IPV4, IS_IPV6, IS_IPV4_COMPAT, IS_IPV4_MAPPED.
+
+### Bugs Fixed
+
+* CVE-2012-5627 Reuse of SALT during multiple change_user executions.
+
+This change ports a fix from Percona to eliminate the security vulnerability by disallowing repeated change user command executions in the same connection.
+
+* [Bug#70564: future_group_master_log_pos not set properly](http://bugs.mysql.com/bug.php?id=70564)
+
+Update future_group_master_log_pos correctly in Xid_log_event. It fixes a known issue that Innodb_mysql_master_log_pos appears to be one event behind the actual last committed event.
 
 ## <a name="5.5.33.t12"></a>Changes in Twitter MySQL 5.5.33.t12 (26 August 2013)
 
