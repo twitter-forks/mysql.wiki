@@ -34,15 +34,15 @@ This change adds rows_sent and rows_examined to Twitter query statistics.
 
 * Add user@host annotation to binlog event metadata
 
-This change adds a new system variable _binlog_write_user_info_ control whether user@host annotation is written to binlog. This functionality is intended for use by mysqlbinlog on MySQL slaves.
+This change adds a new system variable binlog_write_user_info control whether user@host annotation is written to binlog. This functionality is intended for use by mysqlbinlog on MySQL slaves.
 
 * Expose max number of concurrently running threads
 
-This change adds a new status variable _Thread_running_max_ that tracks the max number of running threads since last execution of SHOW STATUS. It complements status variable _Thread_running_ in capturing dynamic workload.
+This change adds a new status variable Thread_running_max that tracks the max number of running threads since last execution of SHOW STATUS. It complements status variable _Thread_running_ in capturing dynamic workload.
 
 * Expose the number of insert/upsert that are no-op
 
-This changes adds a new status variable _com_insert_noop_ that tracks the number of insert/upsert statements that does not insert or update any row.
+This changes adds a new status variable com_insert_noop that tracks the number of insert/upsert statements that does not insert or update any row.
 
 ### Bugs Fixed
 
