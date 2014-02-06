@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.35.t14 (6 February 2014)](#5.5.35.t14)
 * [Changes in Twitter MySQL 5.5.34.t13 (15 November 2013)](#5.5.34.t13)
 * [Changes in Twitter MySQL 5.5.33.t12 (26 August 2013)](#5.5.33.t12)
 * [Changes in Twitter MySQL 5.5.31.t11.1 (21 June 2013)](#5.5.31.t11.1)
@@ -16,6 +17,42 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.35.t14"></a>Changes in Twitter MySQL 5.5.35.t14 (6 February 2014)
+
+Beginning with Twitter MySQL 5.5.35.t14, we enable SSL support with the system OpenSSL library.
+
+### Functionality Added
+
+* User statistics
+
+This change ports Percona's userstat patch that include user statistics, table statistics, index statistics, thread statistics, and client statistics. All are accessible as information schema tables.
+
+* Extend Twitter query statistics with row operations
+
+This change adds rows_sent and rows_examined to Twitter query statistics.
+
+* Add user@host annotation to binlog event metadata
+
+This change adds a new system variable _binlog_write_user_info_ control whether user@host annotation is written to binlog. This functionality is intended for use by mysqlbinlog on MySQL slaves.
+
+* Expose max number of concurrently running threads
+
+This change adds a new status variable _Thread_running_max_ that tracks the max number of running threads since last execution of SHOW STATUS. It complements status variable _Thread_running_ in capturing dynamic workload.
+
+* Expose the number of insert/upsert that are no-op
+
+This changes adds a new status variable _com_insert_noop_ that tracks the number of insert/upsert statements that does not insert or update any row.
+
+### Bugs Fixed
+
+* [Bug#48896: Changing a primary key column to nullable should report an error](http://bugs.mysql.com/bug.php?id=48896)
+
+This change throws a warning for ALTER TABLE statements that attempt to modify a primary key column to nullable.
+
+* Server crash in Twitter audit logging mode
+
+This change fixes Twitter audit logging code that didn't handle consecutive query strings separated by semi-colon in load file buffer.
 
 ## <a name="5.5.34.t13"></a>Changes in Twitter MySQL 5.5.34.t13 (15 November 2013)
 
