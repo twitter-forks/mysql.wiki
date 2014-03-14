@@ -60,3 +60,7 @@ Status variables that provide information about the Twitter MySQL server operati
 * <a name="rows_examined"></a><tt>Rows_examined</tt>
 
     Number of rows examined by MySQL before sent back to clients.
+
+* <a name="Thread_running_max"></a><tt>Thread_running_max</tt>
+
+    Max number of running threads since last execution of SHOW STATUS.
