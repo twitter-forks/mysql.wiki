@@ -156,14 +156,14 @@ Emit user@host information when writing an event to binlog. This will be read by
 </tr>
 <tr>
 <th> Type </th>
-<td> Boolean </td>
+<td> boolean </td>
 </tr>
 <tr>
 <th> Default </th>
-<td> false </td>
+<td> OFF </td>
 </tr>
 <tr>
 <th> Valid Values </th>
-<td> [false, true] </td>
+<td> ON </td>
 </tr>
 </tbody></table>
