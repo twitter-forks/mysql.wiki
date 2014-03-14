@@ -36,6 +36,11 @@ Status variables that provide information about the Twitter MySQL server operati
 <td> Numeric </td>
 <td> Session, Global </td>
 </tr>
+<tr>
+<td> <a href="#Thread_running_max">Thread_running_max</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
 </tbody></table>
 
 * <a name="Maxstatementtimeexceeded"></a><tt>Max_statement_time_exceeded</tt>
