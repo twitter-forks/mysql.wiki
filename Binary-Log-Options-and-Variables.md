@@ -28,6 +28,15 @@ System variables for controlling binary logging.
 <td> Global </td>
 <td> Yes </td>
 </tr>
+<tr>
+<td> <a href="#binlog_write_user_info">binlog_write_user_info</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
 </tbody>
 </tbody></table>
 
@@ -114,5 +123,47 @@ The number of days for automatic binary log file removal. The value can be speci
 <tr>
 <th> Valid Values </th>
 <td> [0, 99] </td>
+</tr>
+
+## <a name="binlog_write_user_info"></a>binlog_write_user_info
+
+Emit user@host information when writing an event to binlog. This will be read by mysqlbinlog.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> &#45;-binlog_write_user_info </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> binlog_write_user_info </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, binlog_write_user_info </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> binlog_write_user_info </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Boolean </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> false </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> [false, true] </td>
 </tr>
 </tbody></table>
