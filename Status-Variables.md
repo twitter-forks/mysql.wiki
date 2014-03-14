@@ -31,6 +31,7 @@ Status variables that provide information about the Twitter MySQL server operati
 <td> Numeric </td>
 <td> Session, Global </td>
 </tr>
+<tr>
 <td> <a href="#rows_examined">Rows_examined</a> </td>
 <td> Numeric </td>
 <td> Session, Global </td>
