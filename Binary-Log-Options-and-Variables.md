@@ -126,7 +126,7 @@ The number of days for automatic binary log file removal. The value can be speci
 </tr>
 </tbody></table>
 
-## <a name="binlog_write_user_info"></a>binlog_write_user_info
+### <a name="binlog_write_user_info"></a>binlog_write_user_info
 
 Emit user@host information when writing an event to binlog. This will be read by mysqlbinlog.
 
