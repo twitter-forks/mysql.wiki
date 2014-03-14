@@ -22,6 +22,11 @@ Status variables that provide information about the Twitter MySQL server operati
 <td> Session, Global </td>
 </tr>
 <tr>
+<td> <a href="#com_insert_noop">Com_insert_noop</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
+<tr>
 <td> <a href="#rows_sent">Rows_sent</a> </td>
 <td> Numeric </td>
 <td> Session, Global </td>
@@ -43,6 +48,10 @@ Status variables that provide information about the Twitter MySQL server operati
 * <a name="Maxstatementtimesetfailed"></a><tt>Max_statement_time_set_failed</tt>
 
     Number of failed attempts to set the maximum execution time.
+
+* <a name="com_insert_noop"></a><tt>Com_insert_noop</tt>
+
+    Number of insert/upsert statements that does not insert or update any row.
 
 * <a name="rows_sent"></a><tt>Rows_sent</tt>
 
