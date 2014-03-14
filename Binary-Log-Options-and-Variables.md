@@ -124,6 +124,7 @@ The number of days for automatic binary log file removal. The value can be speci
 <th> Valid Values </th>
 <td> [0, 99] </td>
 </tr>
+</tbody></table>
 
 ## <a name="binlog_write_user_info"></a>binlog_write_user_info
 
