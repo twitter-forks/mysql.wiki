@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.35.t14.1 (19 March 2014)](#5.5.35.t14.1)
 * [Changes in Twitter MySQL 5.5.35.t14 (6 February 2014)](#5.5.35.t14)
 * [Changes in Twitter MySQL 5.5.34.t13 (15 November 2013)](#5.5.34.t13)
 * [Changes in Twitter MySQL 5.5.33.t12 (26 August 2013)](#5.5.33.t12)
@@ -17,6 +18,14 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.35.t14.1"></a>Changes in Twitter MySQL 5.5.35.t14.1 (19 March 2014)
+
+### Bugs Fixed
+
+* Server crash in Percona userstat
+
+This change fixes a NULL pointer reference in Percona userstat code.
 
 ## <a name="5.5.35.t14"></a>Changes in Twitter MySQL 5.5.35.t14 (6 February 2014)
 
