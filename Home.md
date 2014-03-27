@@ -30,3 +30,4 @@ Welcome to the Twitter MySQL wiki! Twitter MySQL changes are primarily focused o
 9. [Twitter Audit Logging](wiki/Twitter-Audit-Logging)
 10. [Twitter Query Type Statistics](wiki/Twitter-Query-Stats)
 11. [Change History](wiki/Change-History)
+12. [WebScaleSQL and Twitter MySQL](wiki/WebScaleSQL-and-Twitter-MySQL)
