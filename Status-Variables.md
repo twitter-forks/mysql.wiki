@@ -41,6 +41,31 @@ Status variables that provide information about the Twitter MySQL server operati
 <td> Numeric </td>
 <td> Session, Global </td>
 </tr>
+<tr>
+<td> <a href="#Read_queries">Read_queries</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
+<tr>
+<td> <a href="#Write_queries">Write_queries</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
+<tr>
+<td> <a href="#Total_queries_rejected">Total_queries_rejected</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
+<tr>
+<td> <a href="#Write_queries_rejected">Write_queries_rejected</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
+<tr>
+<td> <a href="#Write_queries_running">Write_queries_running</a> </td>
+<td> Numeric </td>
+<td> Session, Global </td>
+</tr>
 </tbody></table>
 
 * <a name="Maxstatementtimeexceeded"></a><tt>Max_statement_time_exceeded</tt>
@@ -70,3 +95,23 @@ Status variables that provide information about the Twitter MySQL server operati
 * <a name="Thread_running_max"></a><tt>Thread_running_max</tt>
 
     Max number of running threads since last execution of SHOW STATUS.
+
+* <a name="Read_queries"></a><tt>Read_queries</tt>
+
+    Number of read queries executed.
+
+* <a name="Write_queries"></a><tt>Write_queries</tt>
+
+    Number of write queries executed.
+
+* <a name="Total_queries_rejected"></a><tt>Total_queries_rejected</tt>
+
+    Number of total queries that have been rejected due to throttling.
+
+* <a name="Write_queries_rejected"></a><tt>Write_queries_rejected</tt>
+
+    Number of total write queries that have been rejected due to throttling.
+
+* <a name="Write_queries_running"></a><tt>Write_queries_running</tt>
+
+    Number of write queries that are currently executing.
