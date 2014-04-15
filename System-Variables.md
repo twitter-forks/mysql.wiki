@@ -57,8 +57,32 @@ The Twitter MySQL server maintains system variables that indicate how it is conf
 <td> Global </td>
 <td> Yes </td>
 </tr>
-tr>
+<tr>
 <td> <a href="#twitter_query_stats">twitter_query_stats</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <a href="#innodb_deadlock_check">innodb_deadlock_check</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <a href="#twitter_query_throttling_limit">twitter_query_throttling_limit</a> </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Yes </td>
+<td> Global </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <a href="#twitter_write_throttling_limit">twitter_write_throttling_limit</a> </td>
 <td> Yes </td>
 <td> Yes </td>
 <td> Yes </td>
@@ -365,5 +389,101 @@ Twitter Query Type Statistics.
 	<li><b>2</b> Track execution stats per query type and client ID.</li>
 </ul>
 </td>
+</tr>
+</tbody></table>
+
+### <a name="innodb_deadlock_check"></a>&#45;-innodb_deadlock_check=value
+
+When set to OFF, disables deadlock detection to improve performance in heavily concurrent workloads.
+
+<table><tbody>
+<tr>
+<th> Variable Name </th>
+<td> innodb_deadlock_check </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Boolean </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 1 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+    <li><b>0</b> Don't check for deadlocks</li>
+    <li><b>1</b> Check for deadlocks</li>
+</td>
+</tr>
+</tbody></table>
+
+### <a name="twitter_query_throttling_limit"></a>&#45;-twitter_query_throttling_limit=value
+
+The maximum of query threads to allow simultaneously. Any attempt to create more will return the error *ER_QUERY_THROTTLED*.
+
+<table><tbody>
+<tr>
+<th> Variable Name </th>
+<td> twitter_query_throttling_limit </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> [0, 10000] </td>
+</tr>
+</tbody></table>
+
+### <a name="twitter_write_throttling_limit"></a>&#45;-twitter_write_throttling_limit=value
+
+The maximum of write threads to allow simultaneously. Any attempt to create more will return the error *ER_QUERY_THROTTLED*.
+
+<table><tbody>
+<tr>
+<th> Variable Name </th>
+<td> twitter_write_throttling_limit </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Numeric </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> 0 </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td> [0, 5000] </td>
 </tr>
 </tbody></table>
