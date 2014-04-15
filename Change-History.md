@@ -26,11 +26,11 @@
 
 * Added option to disable deadlock detection
 
-Deadlock detection code can be performance critical under heavily concurrent workload. Add an option innodb_deadlock_check (default ON as current behaviour).
+Deadlock detection code can be performance critical under heavily concurrent workload. Add an option *innodb_deadlock_check* (default ON as current behaviour).
 
 * Write query throttling and general query throttling
 
-To avoid backing up of backlogs inside innodb concurrency queue, we have to throttle threads executing queries at MySQL query level. A new option twitter_query_throttling_limit [0,10000] is added as tunable parameter. A new error ER_QUERY_THROTTLED is thrown if running threads exceed twitter_query_throttling_limit. Additionally, we may want to throttle concurrent writes only. A new option twitter_write_throttling_limit [0, 5000] is added as configurable to control how many writes allowed in mysql server. Four new status variables are added to monitor workload, Read_queries, Write_queries, Total_queries_rejected,  Write_queries_rejected, in addition to Write_queries_running.
+To avoid backing up of backlogs inside innodb concurrency queue, we have to throttle threads executing queries at MySQL query level. A new option *twitter_query_throttling_limit* [0,10000] is added as tunable parameter. A new error *ER_QUERY_THROTTLED* is thrown if running threads exceed *twitter_query_throttling_limit*. Additionally, we may want to throttle concurrent writes only. A new option *twitter_write_throttling_limit* [0, 5000] is added as configurable to control how many writes allowed in mysql server. Four new status variables are added to monitor workload, *Read_queries*, *Write_queries*, *Total_queries_rejected*, *Write_queries_rejected*, in addition to *Write_queries_running*.
 
 ## <a name="5.5.35.t14.1"></a>Changes in Twitter MySQL 5.5.35.t14.1 (19 March 2014)
 
