@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.37.t16 (6 May 2014)](#5.5.37.t16)
 * [Changes in Twitter MySQL 5.5.35.t15 (15 April 2014)](#5.5.35.t15)
 * [Changes in Twitter MySQL 5.5.35.t14.1 (19 March 2014)](#5.5.35.t14.1)
 * [Changes in Twitter MySQL 5.5.35.t14 (6 February 2014)](#5.5.35.t14)
@@ -19,6 +20,18 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.37.t16"></a>Changes in Twitter MySQL 5.5.37.t16 (6 May 2014)
+
+### Upstream Merges
+
+* Upstream merge from MySQL 5.5.36. See also [Changes in MySQL 5.5.36](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-36.html) for changes in the upstream release.
+
+* Upstream merge from MySQL 5.5.37. See also [Changes in MySQL 5.5.37](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-37.html) for changes in the upstream release.
+
+### Bugs Fixed
+
+* Fixed issue with duplicate unique indices in production.
 
 ## <a name="5.5.35.t15"></a>Changes in Twitter MySQL 5.5.35.t15 (15 April 2014)
 
