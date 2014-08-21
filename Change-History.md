@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.39.t17 (21 August 2014)](#5.5.39.t17)
 * [Changes in Twitter MySQL 5.5.37.t16 (6 May 2014)](#5.5.37.t16)
 * [Changes in Twitter MySQL 5.5.35.t15 (15 April 2014)](#5.5.35.t15)
 * [Changes in Twitter MySQL 5.5.35.t14.1 (19 March 2014)](#5.5.35.t14.1)
@@ -20,6 +21,24 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.39.t17"></a>Changes in Twitter MySQL 5.5.39.t17 (21 August 2014)
+
+### Upstream Merges
+
+* Upstream merge from MySQL 5.5.38. See also [Changes in MySQL 5.5.38](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-38.html) for changes in the upstream release.
+
+* Upstream merge from MySQL 5.5.39. See also [Changes in MySQL 5.5.39](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-39.html) for changes in the upstream release.
+
+### Functionality Added
+
+* Added @@master_server_id system variable
+
+*master_server_id* is a system variable. Its default value is 0. When a slave connects to master, its value change to master's server id. When RESET SLAVE ALL is called, the value is reset to 0. RESET SLAVE and STOP SLAVE cannot reset its value. See rpl_master_server_id.test for more details.
+
+* Increase maximum user name length to 32 characters
+
+User name length has been increased from 16 to 32 characters wherever applicable.
 
 ## <a name="5.5.37.t16"></a>Changes in Twitter MySQL 5.5.37.t16 (6 May 2014)
 
