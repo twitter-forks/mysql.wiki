@@ -1,3 +1,4 @@
+* [Changes in Twitter MySQL 5.5.40.t18 (7 November 2014)](#5.5.40.t18)
 * [Changes in Twitter MySQL 5.5.39.t17 (21 August 2014)](#5.5.39.t17)
 * [Changes in Twitter MySQL 5.5.37.t16 (6 May 2014)](#5.5.37.t16)
 * [Changes in Twitter MySQL 5.5.35.t15 (15 April 2014)](#5.5.35.t15)
@@ -21,6 +22,12 @@
 * [Changes in Twitter MySQL 5.5.19.t1 (06 December 2011)](#5.5.19.t1)
 * [Changes in Twitter MySQL 5.5.19 (16 November 2011)](#5.5.19)
 * [Changes in Twitter MySQL 5.5.18 (24 October 2011)](#5.5.18)
+
+## <a name="5.5.40.t18"></a>Changes in Twitter MySQL 5.5.40.t18 (7 November 2014)
+
+### Upstream Merges
+
+* Upstream merge from MySQL 5.5.40. See also [Changes in MySQL 5.5.40](http://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-40.html) for changes in the upstream release.
 
 ## <a name="5.5.39.t17"></a>Changes in Twitter MySQL 5.5.39.t17 (21 August 2014)
 
